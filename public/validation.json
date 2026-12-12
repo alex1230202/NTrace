@@ -1,0 +1,24 @@
+{
+  "core_frames": 1494,
+  "dn_frames": 197,
+  "fields": {
+    "e212.imsi": 48,
+    "gsm_a.dtap.autn": 120,
+    "gsm_a.dtap.auts": 60,
+    "gsm_a.dtap.rand": 120,
+    "nas-5gs.5g_tmsi": 60,
+    "nas-5gs.mm.imeisv": 60,
+    "nas-5gs.mm.suci.msin": 120,
+    "nas-5gs.msg_auth_code": 420,
+    "nas-eps.emm.res": 60,
+    "ngap.MaskedIMEISV": 60,
+    "ngap.SecurityKey": 60,
+    "pfcp.user_id.imei": 48
+  },
+  "normalized_prediction_differences": 0,
+  "pcaps": 183,
+  "residual_scanned_tokens": 0,
+  "temporary_ids_checked_by_field": 60,
+  "tun_frames": 243,
+  "windows": 61
+}

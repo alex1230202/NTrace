@@ -4,6 +4,17 @@
 
 [离线报告](reports/NTrace.html) · [从零复跑](docs/REPRODUCE.md) · [参考资料与上游链接](docs/SOURCES.md) · [复测指标](reports/heldout/metrics.json) · [连续运行指标](reports/endurance/metrics.json)
 
+## 复核新增的 183 份脱敏抓包
+
+运行 `make replay-public`，在本地重建两组实验的时间线、阶段判断和误判统计。需要 Python 3.10+、GNU Make、TShark 和 mergecap 4.4.19。无需虚拟机、原始证据包或网络连接。
+
+| 实验 | 窗口 | 抓包与日志 | 离线报告 |
+| --- | ---: | --- | --- |
+| 同种子连续运行 | 30 | [90 份 PCAP](public/matched/captures.zip) | [下载 HTML](https://github.com/alex1230202/NTrace/raw/refs/heads/main/public/matched/report.html) |
+| 第 25 轮受控中断 | 31 | [93 份 PCAP](public/interrupted/captures.zip) | [下载 HTML](https://github.com/alex1230202/NTrace/raw/refs/heads/main/public/interrupted/report.html) |
+
+两套压缩包各自解压到独立目录。先打开受控中断报告，对照 r025 和 r026，查看注册中断与随后重试的 DNN 错配。公开副本使用实验编号替代原用户标识，清理了设备标识、鉴权材料和探测载荷。保留原始帧次序、时间戳和报文长度，适合离线排障。详见 [处理与验收](docs/PUBLIC.md)。
+
 ## 先复核一次诊断
 
 使用 Python 3.10+ 和 TShark 4.4.19。在仓库根目录运行以下命令。HTML 报告可下载后在浏览器打开。
@@ -74,7 +85,7 @@ flowchart TD
 
 从发出中断到监控器确认新 gNB 就绪共 21.901 秒，其中从记录退出到确认就绪为 0.267 秒。两者的差值主要来自等待本轮 UE 超时和清理。指标基于来宾机单调时钟、一次受控退出。受控停止验证了恢复路径。原始段错误在同种子复测中未再出现，触发原因仍未确定。
 
-**复核方式。** 运行 `make recovery`，从 61 条窗口结果重算首次、末次和全部尝试的指标。新增实验的原始 PCAP、日志和逐帧报告单独保存。若持有证据包，运行 `make replay-recovery` 可用 TShark 重算全部 183 份新增抓包并核对逐条预测哈希。也可按照 [从源码重新采集](docs/REPRODUCE.md) 中第 6 节生成新的实验数据。原有开发、连续运行和留出样本仍可直接运行 `make replay` 复核后两组。
+**复核方式。** 运行 `make recovery`，从 61 条窗口结果重算首次、末次和全部尝试的指标。运行 `make replay-public` 可直接解析公开的脱敏抓包并核对逐条预测哈希。原始数据另存，持有原件时可用 `make replay-recovery` 做原始版本校验。也可按照 [从源码重新采集](docs/REPRODUCE.md) 中第 6 节生成新的实验数据。原有开发、连续运行和留出样本仍可直接运行 `make replay` 复核后两组。
 
 ## 项目入口
 

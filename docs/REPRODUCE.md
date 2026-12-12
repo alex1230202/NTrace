@@ -63,22 +63,25 @@ done
 
 ## 6　中断恢复复现
 
-公开仓库提供两组新增实验的逐窗口类别和统计结果。使用 TShark 4.4.19、Python 和 Make 复核原留出集并重算新增实验指标。
+公开仓库提供新增两组实验的脱敏抓包、日志和报告。使用 TShark 4.4.19、Python 和 Make 复核原留出集并重算新增实验指标。
 
 ```bash
 make test
 make replay
 make recovery
+make replay-public
 ```
 
-最后一条命令校验冻结脚本，并从 outcomes.csv 重算各计分口径的混淆矩阵、误报与拒判。它只读取类别数据。
+第三条命令校验冻结脚本，并从 outcomes.csv 重算各计分口径的混淆矩阵、误报与拒判。它只读取类别数据。
+
+最后一条命令对公开脱敏版执行字段和校验和检查，重新分析 183 份 PCAP，核对所有窗口的预测。详见 [公开副本](PUBLIC.md)。
 
 如果持有单独交付的 NTrace-Recovery-Evidence.zip，将其解压到仓库根目录，再运行 `make replay-recovery`。这一步校验两个压缩包，分别解压到临时目录，重新读取每一份新增 PCAP。先输出全部窗口的预测，再读取计划标签和进程记录，校验场景次序、重试关系、NG Setup、逐窗口预测哈希和审计结果。输出目录为 `build/recovery/{matched,interrupted}`，其中 `index.html` 可以直接打开。关闭程序后临时解压的原始数据自动清理。
 
-持有证据包时，如需查看一次中断的具体证据，请在新目录中解包。
+如需查看一次中断的具体证据，直接在新目录中解压公开版。
 
 ```bash
-python3 -m zipfile -e recovery/interrupted/cases.zip build/inspection
+python3 -m zipfile -e public/interrupted/captures.zip build/inspection
 python3 -m ntrace diagnose build/inspection/cases/r025
 python3 -m ntrace diagnose build/inspection/cases/r026
 ```

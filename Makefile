@@ -20,3 +20,8 @@ recovery: verify
 replay-recovery: recovery
 	sha256sum -c docs/windows.sha256
 	$(PYTHON) -m lab.evidence
+
+.PHONY: replay-public
+replay-public: recovery
+	sha256sum -c docs/public.sha256
+	$(PYTHON) -m lab.verify_public
