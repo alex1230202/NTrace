@@ -1,0 +1,32 @@
+window,plan,verdict,stage
+r001,return_missing,return_missing,用户面回程
+r002,healthy,healthy,通流完成
+r003,return_missing,return_missing,用户面回程
+r004,dnn_mismatch,dnn_mismatch,PDU 会话建立
+r005,forwarding_off,forwarding_off,用户面上行转发
+r006,forwarding_off,forwarding_off,用户面上行转发
+r007,silent_dn,unknown,DN 应答
+r008,forwarding_off,forwarding_off,用户面上行转发
+r009,healthy,healthy,通流完成
+r010,return_missing,return_missing,用户面回程
+r011,forwarding_off,forwarding_off,用户面上行转发
+r012,healthy,healthy,通流完成
+r013,return_missing,return_missing,用户面回程
+r014,return_missing,return_missing,用户面回程
+r015,healthy,healthy,通流完成
+r016,forwarding_off,forwarding_off,用户面上行转发
+r017,return_missing,return_missing,用户面回程
+r018,silent_dn,unknown,DN 应答
+r019,dnn_mismatch,dnn_mismatch,PDU 会话建立
+r020,healthy,healthy,通流完成
+r021,silent_dn,unknown,DN 应答
+r022,dnn_mismatch,dnn_mismatch,PDU 会话建立
+r023,silent_dn,unknown,DN 应答
+r024,silent_dn,unknown,DN 应答
+r025,dnn_mismatch,unknown,注册
+r026,dnn_mismatch,dnn_mismatch,PDU 会话建立
+r027,silent_dn,unknown,DN 应答
+r028,dnn_mismatch,dnn_mismatch,PDU 会话建立
+r029,dnn_mismatch,dnn_mismatch,PDU 会话建立
+r030,forwarding_off,forwarding_off,用户面上行转发
+r031,healthy,healthy,通流完成

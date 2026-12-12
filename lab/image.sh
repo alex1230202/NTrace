@@ -45,7 +45,7 @@ sync
 poweroff -f
 INIT
 mkdir -p lab
-cp "$LAB"/{guest.sh,collect.py,start.sh} ../UERANSIM*/config/open5gs-{ue,gnb}.yaml lab/
-printf '%s %s\n' "$SEED" "$REPEATS" >lab/params
+cp "$LAB"/{guest.sh,collect.py,start.sh,supervise.py} ../UERANSIM*/config/open5gs-{ue,gnb}.yaml lab/
+printf '%s %s %s\n' "$SEED" "$REPEATS" "${NT_INTERRUPT:-off}" >lab/params
 chmod +x init
 find . | cpio -o -H newc > ../initrd

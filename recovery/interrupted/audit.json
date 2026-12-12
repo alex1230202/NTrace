@@ -1,0 +1,359 @@
+{
+  "seed": 694512,
+  "interrupt": 25,
+  "slots": [
+    [
+      "r001"
+    ],
+    [
+      "r002"
+    ],
+    [
+      "r003"
+    ],
+    [
+      "r004"
+    ],
+    [
+      "r005"
+    ],
+    [
+      "r006"
+    ],
+    [
+      "r007"
+    ],
+    [
+      "r008"
+    ],
+    [
+      "r009"
+    ],
+    [
+      "r010"
+    ],
+    [
+      "r011"
+    ],
+    [
+      "r012"
+    ],
+    [
+      "r013"
+    ],
+    [
+      "r014"
+    ],
+    [
+      "r015"
+    ],
+    [
+      "r016"
+    ],
+    [
+      "r017"
+    ],
+    [
+      "r018"
+    ],
+    [
+      "r019"
+    ],
+    [
+      "r020"
+    ],
+    [
+      "r021"
+    ],
+    [
+      "r022"
+    ],
+    [
+      "r023"
+    ],
+    [
+      "r024"
+    ],
+    [
+      "r025",
+      "r026"
+    ],
+    [
+      "r027"
+    ],
+    [
+      "r028"
+    ],
+    [
+      "r029"
+    ],
+    [
+      "r030"
+    ],
+    [
+      "r031"
+    ]
+  ],
+  "restarts": [
+    {
+      "before": 25,
+      "rc": 0,
+      "from_exit_event_s": 0.267,
+      "from_injection_to_ready_s": 21.901
+    }
+  ],
+  "first": {
+    "matrix": {
+      "healthy": {
+        "healthy": 6,
+        "dnn_mismatch": 0,
+        "forwarding_off": 0,
+        "return_missing": 0,
+        "unknown": 0
+      },
+      "dnn_mismatch": {
+        "healthy": 0,
+        "dnn_mismatch": 5,
+        "forwarding_off": 0,
+        "return_missing": 0,
+        "unknown": 1
+      },
+      "forwarding_off": {
+        "healthy": 0,
+        "dnn_mismatch": 0,
+        "forwarding_off": 6,
+        "return_missing": 0,
+        "unknown": 0
+      },
+      "return_missing": {
+        "healthy": 0,
+        "dnn_mismatch": 0,
+        "forwarding_off": 0,
+        "return_missing": 6,
+        "unknown": 0
+      },
+      "silent_dn": {
+        "healthy": 0,
+        "dnn_mismatch": 0,
+        "forwarding_off": 0,
+        "return_missing": 0,
+        "unknown": 6
+      }
+    },
+    "early_stops": [
+      "r025"
+    ],
+    "control_localized": [
+      6,
+      6
+    ],
+    "errors": [
+      1,
+      24
+    ],
+    "decided_errors": [
+      0,
+      23
+    ],
+    "false_alarms": [
+      0,
+      12
+    ],
+    "missed_or_wrong": [
+      1,
+      18
+    ],
+    "coverage": [
+      23,
+      24
+    ],
+    "control_abstentions": [
+      6,
+      6
+    ],
+    "per_fault_fpr": {
+      "dnn_mismatch": [
+        0,
+        24
+      ],
+      "forwarding_off": [
+        0,
+        24
+      ],
+      "return_missing": [
+        0,
+        24
+      ]
+    }
+  },
+  "final": {
+    "matrix": {
+      "healthy": {
+        "healthy": 6,
+        "dnn_mismatch": 0,
+        "forwarding_off": 0,
+        "return_missing": 0,
+        "unknown": 0
+      },
+      "dnn_mismatch": {
+        "healthy": 0,
+        "dnn_mismatch": 6,
+        "forwarding_off": 0,
+        "return_missing": 0,
+        "unknown": 0
+      },
+      "forwarding_off": {
+        "healthy": 0,
+        "dnn_mismatch": 0,
+        "forwarding_off": 6,
+        "return_missing": 0,
+        "unknown": 0
+      },
+      "return_missing": {
+        "healthy": 0,
+        "dnn_mismatch": 0,
+        "forwarding_off": 0,
+        "return_missing": 6,
+        "unknown": 0
+      },
+      "silent_dn": {
+        "healthy": 0,
+        "dnn_mismatch": 0,
+        "forwarding_off": 0,
+        "return_missing": 0,
+        "unknown": 6
+      }
+    },
+    "early_stops": [],
+    "control_localized": [
+      6,
+      6
+    ],
+    "errors": [
+      0,
+      24
+    ],
+    "decided_errors": [
+      0,
+      24
+    ],
+    "false_alarms": [
+      0,
+      12
+    ],
+    "missed_or_wrong": [
+      0,
+      18
+    ],
+    "coverage": [
+      24,
+      24
+    ],
+    "control_abstentions": [
+      6,
+      6
+    ],
+    "per_fault_fpr": {
+      "dnn_mismatch": [
+        0,
+        24
+      ],
+      "forwarding_off": [
+        0,
+        24
+      ],
+      "return_missing": [
+        0,
+        24
+      ]
+    }
+  },
+  "all_windows": {
+    "matrix": {
+      "healthy": {
+        "healthy": 6,
+        "dnn_mismatch": 0,
+        "forwarding_off": 0,
+        "return_missing": 0,
+        "unknown": 0
+      },
+      "dnn_mismatch": {
+        "healthy": 0,
+        "dnn_mismatch": 6,
+        "forwarding_off": 0,
+        "return_missing": 0,
+        "unknown": 1
+      },
+      "forwarding_off": {
+        "healthy": 0,
+        "dnn_mismatch": 0,
+        "forwarding_off": 6,
+        "return_missing": 0,
+        "unknown": 0
+      },
+      "return_missing": {
+        "healthy": 0,
+        "dnn_mismatch": 0,
+        "forwarding_off": 0,
+        "return_missing": 6,
+        "unknown": 0
+      },
+      "silent_dn": {
+        "healthy": 0,
+        "dnn_mismatch": 0,
+        "forwarding_off": 0,
+        "return_missing": 0,
+        "unknown": 6
+      }
+    },
+    "early_stops": [
+      "r025"
+    ],
+    "control_localized": [
+      6,
+      6
+    ],
+    "errors": [
+      1,
+      25
+    ],
+    "decided_errors": [
+      0,
+      24
+    ],
+    "false_alarms": [
+      0,
+      12
+    ],
+    "missed_or_wrong": [
+      1,
+      19
+    ],
+    "coverage": [
+      24,
+      25
+    ],
+    "control_abstentions": [
+      6,
+      6
+    ],
+    "per_fault_fpr": {
+      "dnn_mismatch": [
+        0,
+        24
+      ],
+      "forwarding_off": [
+        0,
+        25
+      ],
+      "return_missing": [
+        0,
+        25
+      ]
+    },
+    "engine_sha256": "b17cf1d6906af18917dfcf12e609ca69fcf5b91f09c0e9c1c4145e7546520b5a",
+    "tshark": "TShark (Wireshark) 4.4.19.",
+    "runs": 31
+  },
+  "passed": true
+}

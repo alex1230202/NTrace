@@ -60,3 +60,52 @@ done
 ## 5　适用范围
 
 限定为单 UE、单 PDU 会话、SST 1、IPv4、无 NAT、固定 DN 的 ICMP 实验。多个并发 UE、DNN 别名、跨时钟抓包、部分回包、截断文件都需要额外归并或校时。诊断使用运行时快照，单凭一份 N3 抓包无法唯一地区分转发关闭与回程缺路由。脚本对内核抓包丢包、材料缺失及相互矛盾的证据保留判断。
+
+## 6　中断恢复复现
+
+公开仓库提供两组新增实验的逐窗口类别和统计结果。使用 TShark 4.4.19、Python 和 Make 复核原留出集并重算新增实验指标。
+
+```bash
+make test
+make replay
+make recovery
+```
+
+最后一条命令校验冻结脚本，并从 outcomes.csv 重算各计分口径的混淆矩阵、误报与拒判。它只读取类别数据。
+
+如果持有单独交付的 NTrace-Recovery-Evidence.zip，将其解压到仓库根目录，再运行 `make replay-recovery`。这一步校验两个压缩包，分别解压到临时目录，重新读取每一份新增 PCAP。先输出全部窗口的预测，再读取计划标签和进程记录，校验场景次序、重试关系、NG Setup、逐窗口预测哈希和审计结果。输出目录为 `build/recovery/{matched,interrupted}`，其中 `index.html` 可以直接打开。关闭程序后临时解压的原始数据自动清理。
+
+持有证据包时，如需查看一次中断的具体证据，请在新目录中解包。
+
+```bash
+python3 -m zipfile -e recovery/interrupted/cases.zip build/inspection
+python3 -m ntrace diagnose build/inspection/cases/r025
+python3 -m ntrace diagnose build/inspection/cases/r026
+```
+
+从源码复现时先按第 2 节安装依赖，在未使用过以下批次目录的工作区执行。原模式每次至多 15 轮。设置 NT_INTERRUPT 启用监控，0 表示不主动中断，1 至总轮数指定受控退出的计划轮次。监控模式每次至多 30 轮。
+
+```bash
+NT_INTERRUPT=0 bash lab/rebuild.sh 912126 6
+NT_INTERRUPT=25 bash lab/rebuild.sh 694512 6
+```
+
+两次启动各用一台隔离的虚拟机。采集脚本只在来宾机内执行。两组分别运行后，查看每组的 `cases/events.jsonl`、`cases/gnb-*.log` 和 `report/audit.json`。重新采集的时间戳、进程号、收包时序和判定可能变化。严格哈希比对只用于随仓库发布的同一份抓包。
+
+### 恢复机制
+
+1. 监控器启动自己的 gNB 子进程，等候本次进程日志中的 NG Setup 成功，再开始采集。
+2. 在采集前后读取进程状态。若在窗口外检测到退出，先重建连接再进行下轮。若在窗口内退出，保留原窗口、实际退出状态和计划标签，针对同一故障条件使用新测试用户补采一次。新的用户、包长等参数继续从随机序列生成。
+3. 只按进程状态决定重试。诊断器的结论、ping 成败和计划标签均不能触发重试。若同轮第二次退出、全程超过三次重启或 NG Setup 超时，停止批次，保留已有证据。
+4. 第 25 轮测试在 UE 日志文件出现后向该实验的 gNB 子进程发送一次 SIGTERM。采集器仍等待本窗口结束，所以端到端恢复时间包含 UE 等待与清理。使用来宾机单调时钟，记录的是监控器观测到的时间。进程未退出但失去响应属于另一类问题。
+5. 独立保留首次、全部窗口和每轮末次三种计数。监控模式命令的通过条件是所有计划轮的末次尝试正确，包括静默组定位正确，且事件日志和标签完整。首次失败会在审计报告单列。
+
+### 数据字段
+
+| 文件 | 内容 |
+| --- | --- |
+| cases/events.jsonl | 单调时钟、进程代次、窗口编号、计划轮次、尝试序号和退出状态 |
+| cases/labels.csv | 每个采集窗口的计划场景。注册中断时，预定故障可能尚未触发 |
+| cases/gnb-N.log | 第 N 个进程的独立日志，便于排除旧日志中的成功标记 |
+| report/audit.json | slots 将计划轮次映射到全部尝试，first、all_windows、final 分别给出三套统计 |
+| report/predictions.json | 在读取场景标签之前写入的诊断结果，含指向原始帧与日志的时间线 |

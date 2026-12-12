@@ -3,7 +3,13 @@
 set -euo pipefail
 export LAB=$(cd "$(dirname "$0")" && pwd)
 export SEED=${1:-43177} REPEATS=${2:-1}
-[[ $SEED =~ ^[0-9]+$ && $REPEATS =~ ^[1-3]$ ]] || { echo "Usage: bash lab/rebuild.sh SEED REPEATS (1 to 3 per boot)"; exit 2; }
+[[ $SEED =~ ^[0-9]+$ && $REPEATS =~ ^[1-6]$ ]] || { echo "Usage: bash lab/rebuild.sh SEED REPEATS (1-6)"; exit 2; }
+if (( REPEATS > 3 )) && [[ -z ${NT_INTERRUPT:-} ]]; then
+    echo 'For >15 slots use supervision: NT_INTERRUPT=0 (no injected exit)'; exit 2
+fi
+if [[ -n ${NT_INTERRUPT:-} ]]; then
+    [[ $NT_INTERRUPT =~ ^(0|[1-9][0-9]?)$ && $NT_INTERRUPT -le $((REPEATS*5)) ]] || exit 2
+fi
 cd "$LAB/.."
 mkdir -p build/cache
 cd build
@@ -44,4 +50,7 @@ qemu-system-x86_64 -L pkg/usr/share/qemu -bios pkg/usr/share/seabios/bios-256k.b
     -virtfs local,path="$out",mount_tag=lab,security_model=none,id=lab -device virtio-rng-pci
 grep -qx success "$out/result"
 cd ..
+if [[ -n ${NT_INTERRUPT:-} ]]; then
+    exec python3 -m lab.audit "build/$out/cases" "build/$out/report"
+fi
 python3 -m ntrace evaluate "build/$out/cases" -o "build/$out/report" --check

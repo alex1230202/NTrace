@@ -10,3 +10,13 @@ replay: verify
 	$(PYTHON) -m ntrace evaluate endurance -o build/endurance
 lab:
 	bash lab/rebuild.sh 43177 1
+
+.PHONY: recovery
+recovery: verify
+	sha256sum -c docs/recovery.sha256
+	$(PYTHON) -m lab.recount
+
+.PHONY: replay-recovery
+replay-recovery: recovery
+	sha256sum -c docs/windows.sha256
+	$(PYTHON) -m lab.evidence
