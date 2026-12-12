@@ -1,0 +1,13 @@
+{
+  "ue_ip": "10.45.0.12",
+  "target": "198.51.100.2",
+  "subscribed": [
+    "internet"
+  ],
+  "sst": 1,
+  "imsi": "999708102786711",
+  "ip_forward": 1,
+  "route_rc": 0,
+  "route": "10.45.0.12 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 \n    cache",
+  "observed": 1797055417.0681858
+}

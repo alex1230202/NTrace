@@ -1,0 +1,1 @@
+[  359.014177] nr-gnb[1090]: segfault at 7f41f800c ip 000056124dc4065c sp 00007f421a244d60 error 4 in nr-gnb[1eb65c,56124dc04000+1ba000] likely on CPU 0 (core 0, socket 0)

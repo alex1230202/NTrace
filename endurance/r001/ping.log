@@ -1,0 +1,9 @@
+PING 198.51.100.2 (198.51.100.2) from 10.45.0.10 uesimtun0: 106(134) bytes of data.
+114 bytes from 198.51.100.2: icmp_seq=1 ttl=63 time=15.5 ms
+114 bytes from 198.51.100.2: icmp_seq=2 ttl=63 time=6.57 ms
+114 bytes from 198.51.100.2: icmp_seq=3 ttl=63 time=7.35 ms
+114 bytes from 198.51.100.2: icmp_seq=4 ttl=63 time=6.16 ms
+
+--- 198.51.100.2 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 724ms
+rtt min/avg/max/mdev = 6.160/8.905/15.547/3.858 ms

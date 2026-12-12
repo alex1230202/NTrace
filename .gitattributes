@@ -1,0 +1,7 @@
+*.pcap binary
+*.log -text
+*.stats -text
+*.csv -text
+*.json -text
+*.sh text eol=lf
+*.py text eol=lf

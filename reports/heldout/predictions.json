@@ -1,0 +1,5042 @@
+{
+  "r001": {
+    "verdict": "return_missing",
+    "stage": "用户面回程",
+    "reason": "请求全部抵达 DN，DN 到 UE 的路由查询返回不可达。",
+    "counts": {
+      "core": [
+        3,
+        0
+      ],
+      "tun": [
+        3,
+        0
+      ],
+      "dn": [
+        3,
+        0
+      ]
+    },
+    "next": "在 DN 执行 ip -n dn route get 10.45.0.2。本拓扑应经 198.51.100.1 返回 10.45.0.0/16，补路由后核对回复。",
+    "timeline": [
+      {
+        "epoch": 1797055662.773285,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 1",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055662.87659,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 1",
+        "ms": 103.305
+      },
+      {
+        "epoch": 1797055662.99582,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 1",
+        "ms": 222.535
+      },
+      {
+        "epoch": 1797055663.221653,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 1",
+        "ms": 448.368
+      },
+      {
+        "epoch": 1797055663.428147,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 1",
+        "ms": 654.862
+      },
+      {
+        "epoch": 1797055663.428147,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 654.862
+      },
+      {
+        "epoch": 1797055663.429,
+        "source": "amf.log:19",
+        "text": "12/12 06:07:43.429: [gmm] INFO: [imsi-999707091056024] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 655.715
+      },
+      {
+        "epoch": 1797055663.637188,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Request",
+        "ms": 863.903
+      },
+      {
+        "epoch": 1797055663.648325,
+        "source": "core.pcap #15",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 875.04
+      },
+      {
+        "epoch": 1797055663.674646,
+        "source": "core.pcap #16",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.2",
+        "ms": 901.361
+      },
+      {
+        "epoch": 1797055663.712792,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 939.507
+      },
+      {
+        "epoch": 1797055663.716489,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 943.204
+      },
+      {
+        "epoch": 1797055663.721,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:07:43.721] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.2] is up.",
+        "ms": 947.715
+      },
+      {
+        "epoch": 1797055664.2663913,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.2 → RTNETLINK answers: Network is unreachable",
+        "ms": 1493.106
+      },
+      {
+        "epoch": 1797055664.316358,
+        "source": "core.pcap #25",
+        "text": "GTP-U 0x00000d14 · Echo Request · id 333 / seq 1",
+        "ms": 1543.073
+      },
+      {
+        "epoch": 1797055664.318834,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 333 / seq 1",
+        "ms": 1545.549
+      },
+      {
+        "epoch": 1797055664.320086,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 333 / seq 1",
+        "ms": 1546.801
+      },
+      {
+        "epoch": 1797055664.554149,
+        "source": "core.pcap #26",
+        "text": "GTP-U 0x00000d14 · Echo Request · id 333 / seq 2",
+        "ms": 1780.864
+      },
+      {
+        "epoch": 1797055664.554499,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 333 / seq 2",
+        "ms": 1781.214
+      },
+      {
+        "epoch": 1797055664.554846,
+        "source": "dn.pcap #2",
+        "text": "Echo Request · id 333 / seq 2",
+        "ms": 1781.561
+      },
+      {
+        "epoch": 1797055664.798443,
+        "source": "core.pcap #27",
+        "text": "GTP-U 0x00000d14 · Echo Request · id 333 / seq 3",
+        "ms": 2025.158
+      },
+      {
+        "epoch": 1797055664.798797,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 333 / seq 3",
+        "ms": 2025.512
+      },
+      {
+        "epoch": 1797055664.799257,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 333 / seq 3",
+        "ms": 2025.972
+      }
+    ]
+  },
+  "r002": {
+    "verdict": "unknown",
+    "stage": "DN 应答",
+    "reason": "请求已到，回程路由存在，未见回复。",
+    "counts": {
+      "core": [
+        4,
+        0
+      ],
+      "tun": [
+        4,
+        0
+      ],
+      "dn": [
+        4,
+        0
+      ]
+    },
+    "next": "检查 DN 的 icmp_echo_ignore_all、主机防火墙和服务响应。",
+    "timeline": [
+      {
+        "epoch": 1797055667.7268,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 2",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055667.769797,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 2",
+        "ms": 42.997
+      },
+      {
+        "epoch": 1797055667.830377,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 2",
+        "ms": 103.577
+      },
+      {
+        "epoch": 1797055667.963788,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 2",
+        "ms": 236.988
+      },
+      {
+        "epoch": 1797055668.16777,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 2",
+        "ms": 440.97
+      },
+      {
+        "epoch": 1797055668.16777,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 440.97
+      },
+      {
+        "epoch": 1797055668.168,
+        "source": "amf.log:19",
+        "text": "12/12 06:07:48.168: [gmm] INFO: [imsi-999705304441807] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 441.2
+      },
+      {
+        "epoch": 1797055668.247383,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 520.583
+      },
+      {
+        "epoch": 1797055668.249458,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 522.658
+      },
+      {
+        "epoch": 1797055668.260631,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.3",
+        "ms": 533.831
+      },
+      {
+        "epoch": 1797055668.283041,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 556.241
+      },
+      {
+        "epoch": 1797055668.284465,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 557.665
+      },
+      {
+        "epoch": 1797055668.286,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:07:48.286] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.3] is up.",
+        "ms": 559.2
+      },
+      {
+        "epoch": 1797055668.8044457,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.3 → 10.45.0.3 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1077.646
+      },
+      {
+        "epoch": 1797055668.830168,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x000003e1 · Echo Request · id 355 / seq 1",
+        "ms": 1103.368
+      },
+      {
+        "epoch": 1797055668.830651,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 355 / seq 1",
+        "ms": 1103.851
+      },
+      {
+        "epoch": 1797055668.830868,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 355 / seq 1",
+        "ms": 1104.068
+      },
+      {
+        "epoch": 1797055669.076079,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x000003e1 · Echo Request · id 355 / seq 2",
+        "ms": 1349.279
+      },
+      {
+        "epoch": 1797055669.078999,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 355 / seq 2",
+        "ms": 1352.199
+      },
+      {
+        "epoch": 1797055669.079135,
+        "source": "dn.pcap #2",
+        "text": "Echo Request · id 355 / seq 2",
+        "ms": 1352.335
+      },
+      {
+        "epoch": 1797055669.317772,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x000003e1 · Echo Request · id 355 / seq 3",
+        "ms": 1590.972
+      },
+      {
+        "epoch": 1797055669.318767,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 355 / seq 3",
+        "ms": 1591.967
+      },
+      {
+        "epoch": 1797055669.318904,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 355 / seq 3",
+        "ms": 1592.104
+      },
+      {
+        "epoch": 1797055669.566584,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x000003e1 · Echo Request · id 355 / seq 4",
+        "ms": 1839.784
+      },
+      {
+        "epoch": 1797055669.567049,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 355 / seq 4",
+        "ms": 1840.249
+      },
+      {
+        "epoch": 1797055669.567222,
+        "source": "dn.pcap #4",
+        "text": "Echo Request · id 355 / seq 4",
+        "ms": 1840.422
+      }
+    ]
+  },
+  "r003": {
+    "verdict": "return_missing",
+    "stage": "用户面回程",
+    "reason": "请求全部抵达 DN，DN 到 UE 的路由查询返回不可达。",
+    "counts": {
+      "core": [
+        4,
+        0
+      ],
+      "tun": [
+        4,
+        0
+      ],
+      "dn": [
+        4,
+        0
+      ]
+    },
+    "next": "在 DN 执行 ip -n dn route get 10.45.0.4。本拓扑应经 198.51.100.1 返回 10.45.0.0/16，补路由后核对回复。",
+    "timeline": [
+      {
+        "epoch": 1797055672.401344,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 3",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055672.443461,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 3",
+        "ms": 42.117
+      },
+      {
+        "epoch": 1797055672.490603,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 3",
+        "ms": 89.259
+      },
+      {
+        "epoch": 1797055672.62995,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 3",
+        "ms": 228.606
+      },
+      {
+        "epoch": 1797055672.8358,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 3",
+        "ms": 434.456
+      },
+      {
+        "epoch": 1797055672.8358,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 434.456
+      },
+      {
+        "epoch": 1797055672.836,
+        "source": "amf.log:19",
+        "text": "12/12 06:07:52.836: [gmm] INFO: [imsi-999703395782191] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 434.656
+      },
+      {
+        "epoch": 1797055672.915816,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 514.472
+      },
+      {
+        "epoch": 1797055672.917917,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 516.573
+      },
+      {
+        "epoch": 1797055672.925851,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.4",
+        "ms": 524.507
+      },
+      {
+        "epoch": 1797055672.946304,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 544.96
+      },
+      {
+        "epoch": 1797055672.947223,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 545.879
+      },
+      {
+        "epoch": 1797055672.951,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:07:52.951] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.4] is up.",
+        "ms": 549.656
+      },
+      {
+        "epoch": 1797055673.4686482,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.4 → RTNETLINK answers: Network is unreachable",
+        "ms": 1067.304
+      },
+      {
+        "epoch": 1797055673.49443,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x00000f7d · Echo Request · id 377 / seq 1",
+        "ms": 1093.086
+      },
+      {
+        "epoch": 1797055673.495048,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 377 / seq 1",
+        "ms": 1093.704
+      },
+      {
+        "epoch": 1797055673.495511,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 377 / seq 1",
+        "ms": 1094.167
+      },
+      {
+        "epoch": 1797055673.73831,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x00000f7d · Echo Request · id 377 / seq 2",
+        "ms": 1336.966
+      },
+      {
+        "epoch": 1797055673.738725,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 377 / seq 2",
+        "ms": 1337.381
+      },
+      {
+        "epoch": 1797055673.738837,
+        "source": "dn.pcap #2",
+        "text": "Echo Request · id 377 / seq 2",
+        "ms": 1337.493
+      },
+      {
+        "epoch": 1797055673.982431,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x00000f7d · Echo Request · id 377 / seq 3",
+        "ms": 1581.087
+      },
+      {
+        "epoch": 1797055673.982931,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 377 / seq 3",
+        "ms": 1581.587
+      },
+      {
+        "epoch": 1797055673.983052,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 377 / seq 3",
+        "ms": 1581.708
+      },
+      {
+        "epoch": 1797055674.225884,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x00000f7d · Echo Request · id 377 / seq 4",
+        "ms": 1824.54
+      },
+      {
+        "epoch": 1797055674.226247,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 377 / seq 4",
+        "ms": 1824.903
+      },
+      {
+        "epoch": 1797055674.226377,
+        "source": "dn.pcap #4",
+        "text": "Echo Request · id 377 / seq 4",
+        "ms": 1825.033
+      }
+    ]
+  },
+  "r004": {
+    "verdict": "dnn_mismatch",
+    "stage": "PDU 会话建立",
+    "reason": "注册完成。请求 media，签约为 internet，AMF 返回 5GMM 91。",
+    "counts": {},
+    "next": "核对 nr-ue sessions[].apn 与该 SUPI 在 SST 1 下的签约 DNN，统一为 internet 后重新注册。",
+    "timeline": [
+      {
+        "epoch": 1797055677.144551,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 4",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055677.196504,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 4",
+        "ms": 51.953
+      },
+      {
+        "epoch": 1797055677.248335,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 4",
+        "ms": 103.784
+      },
+      {
+        "epoch": 1797055677.392768,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 4",
+        "ms": 248.217
+      },
+      {
+        "epoch": 1797055677.59563,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 4",
+        "ms": 451.079
+      },
+      {
+        "epoch": 1797055677.59563,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · media ",
+        "ms": 451.079
+      },
+      {
+        "epoch": 1797055677.59563,
+        "source": "state.json",
+        "text": "签约 SST 1 · internet",
+        "ms": 451.079
+      },
+      {
+        "epoch": 1797055677.596,
+        "source": "amf.log:19",
+        "text": "12/12 06:07:57.596: [gmm] INFO: [imsi-999702631326054] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 451.449
+      },
+      {
+        "epoch": 1797055677.599,
+        "source": "amf.log:24",
+        "text": "12/12 06:07:57.599: [gmm] WARNING: [imsi-999702631326054] Ue requested DNN \"media\" Not Supported OR Not Subscribed in the Slice (../src/amf/gmm-handler.c:1417)",
+        "ms": 454.449
+      },
+      {
+        "epoch": 1797055677.600583,
+        "source": "core.pcap #13",
+        "text": "5GMM Status · cause 91 · RAN UE 4",
+        "ms": 456.032
+      },
+      {
+        "epoch": 1797055677.604,
+        "source": "ue.log:32",
+        "text": "[2026-12-12 06:07:57.604] [nas] [error] MM status received with cause [DNN_NOT_SUPPORTED_OR_NOT_SUBSCRIBED]",
+        "ms": 459.449
+      }
+    ]
+  },
+  "r005": {
+    "verdict": "forwarding_off",
+    "stage": "用户面上行转发",
+    "reason": "N3 和 ogstun 收到请求，DN 未见请求，UPF 主机 IPv4 转发关闭。",
+    "counts": {
+      "core": [
+        4,
+        0
+      ],
+      "tun": [
+        4,
+        0
+      ],
+      "dn": [
+        0,
+        0
+      ]
+    },
+    "next": "在 UPF 命名空间读 sysctl net.ipv4.ip_forward，恢复为 1 后复抓 ogstun 与 DN，核查 FORWARD 链。",
+    "timeline": [
+      {
+        "epoch": 1797055679.967114,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 5",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055680.018711,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 5",
+        "ms": 51.597
+      },
+      {
+        "epoch": 1797055680.063042,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 5",
+        "ms": 95.928
+      },
+      {
+        "epoch": 1797055680.190983,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 5",
+        "ms": 223.869
+      },
+      {
+        "epoch": 1797055680.395652,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 5",
+        "ms": 428.538
+      },
+      {
+        "epoch": 1797055680.395652,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 428.538
+      },
+      {
+        "epoch": 1797055680.396,
+        "source": "amf.log:19",
+        "text": "12/12 06:08:00.396: [gmm] INFO: [imsi-999708508789012] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 428.886
+      },
+      {
+        "epoch": 1797055680.466644,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 499.53
+      },
+      {
+        "epoch": 1797055680.46872,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 501.606
+      },
+      {
+        "epoch": 1797055680.476613,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.5",
+        "ms": 509.499
+      },
+      {
+        "epoch": 1797055680.498922,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 531.808
+      },
+      {
+        "epoch": 1797055680.499975,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 532.861
+      },
+      {
+        "epoch": 1797055680.502,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:08:00.502] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.5] is up.",
+        "ms": 534.886
+      },
+      {
+        "epoch": 1797055680.9772794,
+        "source": "state.json",
+        "text": "ip_forward=0 · DN route get 10.45.0.5 → 10.45.0.5 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1010.165
+      },
+      {
+        "epoch": 1797055681.006921,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x00000e1a · Echo Request · id 415 / seq 1",
+        "ms": 1039.807
+      },
+      {
+        "epoch": 1797055681.007801,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 415 / seq 1",
+        "ms": 1040.687
+      },
+      {
+        "epoch": 1797055681.249799,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x00000e1a · Echo Request · id 415 / seq 2",
+        "ms": 1282.685
+      },
+      {
+        "epoch": 1797055681.250151,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 415 / seq 2",
+        "ms": 1283.037
+      },
+      {
+        "epoch": 1797055681.49393,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x00000e1a · Echo Request · id 415 / seq 3",
+        "ms": 1526.816
+      },
+      {
+        "epoch": 1797055681.494237,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 415 / seq 3",
+        "ms": 1527.123
+      },
+      {
+        "epoch": 1797055681.737834,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x00000e1a · Echo Request · id 415 / seq 4",
+        "ms": 1770.72
+      },
+      {
+        "epoch": 1797055681.738152,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 415 / seq 4",
+        "ms": 1771.038
+      }
+    ]
+  },
+  "r006": {
+    "verdict": "dnn_mismatch",
+    "stage": "PDU 会话建立",
+    "reason": "注册完成。请求 media，签约为 internet，AMF 返回 5GMM 91。",
+    "counts": {},
+    "next": "核对 nr-ue sessions[].apn 与该 SUPI 在 SST 1 下的签约 DNN，统一为 internet 后重新注册。",
+    "timeline": [
+      {
+        "epoch": 1797055684.59362,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 6",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055684.639913,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 6",
+        "ms": 46.293
+      },
+      {
+        "epoch": 1797055684.709398,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 6",
+        "ms": 115.778
+      },
+      {
+        "epoch": 1797055684.849491,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 6",
+        "ms": 255.871
+      },
+      {
+        "epoch": 1797055685.055811,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 6",
+        "ms": 462.191
+      },
+      {
+        "epoch": 1797055685.055811,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · media ",
+        "ms": 462.191
+      },
+      {
+        "epoch": 1797055685.055811,
+        "source": "state.json",
+        "text": "签约 SST 1 · internet",
+        "ms": 462.191
+      },
+      {
+        "epoch": 1797055685.056,
+        "source": "amf.log:19",
+        "text": "12/12 06:08:05.056: [gmm] INFO: [imsi-999701074902925] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 462.38
+      },
+      {
+        "epoch": 1797055685.058,
+        "source": "amf.log:24",
+        "text": "12/12 06:08:05.058: [gmm] WARNING: [imsi-999701074902925] Ue requested DNN \"media\" Not Supported OR Not Subscribed in the Slice (../src/amf/gmm-handler.c:1417)",
+        "ms": 464.38
+      },
+      {
+        "epoch": 1797055685.058993,
+        "source": "core.pcap #13",
+        "text": "5GMM Status · cause 91 · RAN UE 6",
+        "ms": 465.373
+      },
+      {
+        "epoch": 1797055685.064,
+        "source": "ue.log:32",
+        "text": "[2026-12-12 06:08:05.064] [nas] [error] MM status received with cause [DNN_NOT_SUPPORTED_OR_NOT_SUBSCRIBED]",
+        "ms": 470.38
+      }
+    ]
+  },
+  "r007": {
+    "verdict": "healthy",
+    "stage": "通流完成",
+    "reason": "4/4 组 ICMP 请求与回复在三个观测点完整匹配。",
+    "counts": {
+      "core": [
+        4,
+        4
+      ],
+      "tun": [
+        4,
+        4
+      ],
+      "dn": [
+        4,
+        4
+      ]
+    },
+    "next": "已验证 ICMP 双向通流。若业务仍失败，单独复测 DNS、目标端口及 MTU。",
+    "timeline": [
+      {
+        "epoch": 1797055687.389206,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 7",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055687.42984,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 7",
+        "ms": 40.634
+      },
+      {
+        "epoch": 1797055687.477816,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 7",
+        "ms": 88.61
+      },
+      {
+        "epoch": 1797055687.615197,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 7",
+        "ms": 225.991
+      },
+      {
+        "epoch": 1797055687.81968,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 7",
+        "ms": 430.474
+      },
+      {
+        "epoch": 1797055687.81968,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 430.474
+      },
+      {
+        "epoch": 1797055687.82,
+        "source": "amf.log:19",
+        "text": "12/12 06:08:07.820: [gmm] INFO: [imsi-999701956181009] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 430.794
+      },
+      {
+        "epoch": 1797055687.899763,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 510.557
+      },
+      {
+        "epoch": 1797055687.901616,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 512.41
+      },
+      {
+        "epoch": 1797055687.91023,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.6",
+        "ms": 521.024
+      },
+      {
+        "epoch": 1797055687.933484,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 544.278
+      },
+      {
+        "epoch": 1797055687.934485,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 545.279
+      },
+      {
+        "epoch": 1797055687.94,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:08:07.940] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.6] is up.",
+        "ms": 550.794
+      },
+      {
+        "epoch": 1797055688.4443295,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.6 → 10.45.0.6 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1055.124
+      },
+      {
+        "epoch": 1797055688.476334,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x00000650 · Echo Request · id 453 / seq 1",
+        "ms": 1087.128
+      },
+      {
+        "epoch": 1797055688.47694,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 453 / seq 1",
+        "ms": 1087.734
+      },
+      {
+        "epoch": 1797055688.47722,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 453 / seq 1",
+        "ms": 1088.014
+      },
+      {
+        "epoch": 1797055688.477648,
+        "source": "dn.pcap #2",
+        "text": "Echo Reply · id 453 / seq 1",
+        "ms": 1088.442
+      },
+      {
+        "epoch": 1797055688.477893,
+        "source": "tun.pcap #2",
+        "text": "Echo Reply · id 453 / seq 1",
+        "ms": 1088.687
+      },
+      {
+        "epoch": 1797055688.479832,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x00000005 · Echo Reply · id 453 / seq 1",
+        "ms": 1090.626
+      },
+      {
+        "epoch": 1797055688.716573,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x00000650 · Echo Request · id 453 / seq 2",
+        "ms": 1327.367
+      },
+      {
+        "epoch": 1797055688.717082,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 453 / seq 2",
+        "ms": 1327.876
+      },
+      {
+        "epoch": 1797055688.717178,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 453 / seq 2",
+        "ms": 1327.972
+      },
+      {
+        "epoch": 1797055688.717879,
+        "source": "dn.pcap #4",
+        "text": "Echo Reply · id 453 / seq 2",
+        "ms": 1328.673
+      },
+      {
+        "epoch": 1797055688.717951,
+        "source": "tun.pcap #4",
+        "text": "Echo Reply · id 453 / seq 2",
+        "ms": 1328.745
+      },
+      {
+        "epoch": 1797055688.718515,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x00000005 · Echo Reply · id 453 / seq 2",
+        "ms": 1329.309
+      },
+      {
+        "epoch": 1797055688.957055,
+        "source": "core.pcap #25",
+        "text": "GTP-U 0x00000650 · Echo Request · id 453 / seq 3",
+        "ms": 1567.849
+      },
+      {
+        "epoch": 1797055688.95763,
+        "source": "tun.pcap #5",
+        "text": "Echo Request · id 453 / seq 3",
+        "ms": 1568.424
+      },
+      {
+        "epoch": 1797055688.957759,
+        "source": "dn.pcap #5",
+        "text": "Echo Request · id 453 / seq 3",
+        "ms": 1568.553
+      },
+      {
+        "epoch": 1797055688.958236,
+        "source": "dn.pcap #6",
+        "text": "Echo Reply · id 453 / seq 3",
+        "ms": 1569.03
+      },
+      {
+        "epoch": 1797055688.958281,
+        "source": "tun.pcap #6",
+        "text": "Echo Reply · id 453 / seq 3",
+        "ms": 1569.075
+      },
+      {
+        "epoch": 1797055688.958628,
+        "source": "core.pcap #26",
+        "text": "GTP-U 0x00000005 · Echo Reply · id 453 / seq 3",
+        "ms": 1569.422
+      },
+      {
+        "epoch": 1797055689.198411,
+        "source": "core.pcap #27",
+        "text": "GTP-U 0x00000650 · Echo Request · id 453 / seq 4",
+        "ms": 1809.205
+      },
+      {
+        "epoch": 1797055689.198942,
+        "source": "tun.pcap #7",
+        "text": "Echo Request · id 453 / seq 4",
+        "ms": 1809.736
+      },
+      {
+        "epoch": 1797055689.199093,
+        "source": "dn.pcap #7",
+        "text": "Echo Request · id 453 / seq 4",
+        "ms": 1809.887
+      },
+      {
+        "epoch": 1797055689.199262,
+        "source": "dn.pcap #8",
+        "text": "Echo Reply · id 453 / seq 4",
+        "ms": 1810.056
+      },
+      {
+        "epoch": 1797055689.199657,
+        "source": "tun.pcap #8",
+        "text": "Echo Reply · id 453 / seq 4",
+        "ms": 1810.451
+      },
+      {
+        "epoch": 1797055689.200177,
+        "source": "core.pcap #28",
+        "text": "GTP-U 0x00000005 · Echo Reply · id 453 / seq 4",
+        "ms": 1810.971
+      }
+    ]
+  },
+  "r008": {
+    "verdict": "unknown",
+    "stage": "DN 应答",
+    "reason": "请求已到，回程路由存在，未见回复。",
+    "counts": {
+      "core": [
+        4,
+        0
+      ],
+      "tun": [
+        4,
+        0
+      ],
+      "dn": [
+        4,
+        0
+      ]
+    },
+    "next": "检查 DN 的 icmp_echo_ignore_all、主机防火墙和服务响应。",
+    "timeline": [
+      {
+        "epoch": 1797055691.040358,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 8",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055691.08203,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 8",
+        "ms": 41.672
+      },
+      {
+        "epoch": 1797055691.149257,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 8",
+        "ms": 108.899
+      },
+      {
+        "epoch": 1797055691.294466,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 8",
+        "ms": 254.108
+      },
+      {
+        "epoch": 1797055691.503738,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 8",
+        "ms": 463.38
+      },
+      {
+        "epoch": 1797055691.503738,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 463.38
+      },
+      {
+        "epoch": 1797055691.504,
+        "source": "amf.log:19",
+        "text": "12/12 06:08:11.504: [gmm] INFO: [imsi-999702398886613] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 463.642
+      },
+      {
+        "epoch": 1797055691.598768,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 558.41
+      },
+      {
+        "epoch": 1797055691.601207,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 560.849
+      },
+      {
+        "epoch": 1797055691.609572,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.7",
+        "ms": 569.214
+      },
+      {
+        "epoch": 1797055691.634057,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 593.699
+      },
+      {
+        "epoch": 1797055691.634858,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 594.5
+      },
+      {
+        "epoch": 1797055691.64,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:08:11.640] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.7] is up.",
+        "ms": 599.642
+      },
+      {
+        "epoch": 1797055692.1222992,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.7 → 10.45.0.7 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1081.941
+      },
+      {
+        "epoch": 1797055692.150528,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x00000b38 · Echo Request · id 475 / seq 1",
+        "ms": 1110.17
+      },
+      {
+        "epoch": 1797055692.151062,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 475 / seq 1",
+        "ms": 1110.704
+      },
+      {
+        "epoch": 1797055692.151542,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 475 / seq 1",
+        "ms": 1111.184
+      },
+      {
+        "epoch": 1797055692.394076,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x00000b38 · Echo Request · id 475 / seq 2",
+        "ms": 1353.718
+      },
+      {
+        "epoch": 1797055692.394549,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 475 / seq 2",
+        "ms": 1354.191
+      },
+      {
+        "epoch": 1797055692.39467,
+        "source": "dn.pcap #2",
+        "text": "Echo Request · id 475 / seq 2",
+        "ms": 1354.312
+      },
+      {
+        "epoch": 1797055692.637737,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x00000b38 · Echo Request · id 475 / seq 3",
+        "ms": 1597.379
+      },
+      {
+        "epoch": 1797055692.638178,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 475 / seq 3",
+        "ms": 1597.82
+      },
+      {
+        "epoch": 1797055692.638317,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 475 / seq 3",
+        "ms": 1597.959
+      },
+      {
+        "epoch": 1797055692.882228,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x00000b38 · Echo Request · id 475 / seq 4",
+        "ms": 1841.87
+      },
+      {
+        "epoch": 1797055692.882651,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 475 / seq 4",
+        "ms": 1842.293
+      },
+      {
+        "epoch": 1797055692.882926,
+        "source": "dn.pcap #4",
+        "text": "Echo Request · id 475 / seq 4",
+        "ms": 1842.568
+      }
+    ]
+  },
+  "r009": {
+    "verdict": "forwarding_off",
+    "stage": "用户面上行转发",
+    "reason": "N3 和 ogstun 收到请求，DN 未见请求，UPF 主机 IPv4 转发关闭。",
+    "counts": {
+      "core": [
+        4,
+        0
+      ],
+      "tun": [
+        4,
+        0
+      ],
+      "dn": [
+        0,
+        0
+      ]
+    },
+    "next": "在 UPF 命名空间读 sysctl net.ipv4.ip_forward，恢复为 1 后复抓 ogstun 与 DN，核查 FORWARD 链。",
+    "timeline": [
+      {
+        "epoch": 1797055695.679053,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 9",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055695.722219,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 9",
+        "ms": 43.166
+      },
+      {
+        "epoch": 1797055695.770202,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 9",
+        "ms": 91.149
+      },
+      {
+        "epoch": 1797055695.919147,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 9",
+        "ms": 240.094
+      },
+      {
+        "epoch": 1797055696.123752,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 9",
+        "ms": 444.699
+      },
+      {
+        "epoch": 1797055696.123752,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 444.699
+      },
+      {
+        "epoch": 1797055696.124,
+        "source": "amf.log:19",
+        "text": "12/12 06:08:16.124: [gmm] INFO: [imsi-999706003683827] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 444.947
+      },
+      {
+        "epoch": 1797055696.198665,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 519.612
+      },
+      {
+        "epoch": 1797055696.201568,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 522.515
+      },
+      {
+        "epoch": 1797055696.210274,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.8",
+        "ms": 531.221
+      },
+      {
+        "epoch": 1797055696.232787,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 553.734
+      },
+      {
+        "epoch": 1797055696.234344,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 555.291
+      },
+      {
+        "epoch": 1797055696.239,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:08:16.239] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.8] is up.",
+        "ms": 559.947
+      },
+      {
+        "epoch": 1797055696.7337897,
+        "source": "state.json",
+        "text": "ip_forward=0 · DN route get 10.45.0.8 → 10.45.0.8 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1054.737
+      },
+      {
+        "epoch": 1797055696.760511,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x0000012f · Echo Request · id 496 / seq 1",
+        "ms": 1081.458
+      },
+      {
+        "epoch": 1797055696.761003,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 496 / seq 1",
+        "ms": 1081.95
+      },
+      {
+        "epoch": 1797055697.004579,
+        "source": "core.pcap #26",
+        "text": "GTP-U 0x0000012f · Echo Request · id 496 / seq 2",
+        "ms": 1325.526
+      },
+      {
+        "epoch": 1797055697.005041,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 496 / seq 2",
+        "ms": 1325.988
+      },
+      {
+        "epoch": 1797055697.24682,
+        "source": "core.pcap #27",
+        "text": "GTP-U 0x0000012f · Echo Request · id 496 / seq 3",
+        "ms": 1567.767
+      },
+      {
+        "epoch": 1797055697.247151,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 496 / seq 3",
+        "ms": 1568.098
+      },
+      {
+        "epoch": 1797055697.490024,
+        "source": "core.pcap #28",
+        "text": "GTP-U 0x0000012f · Echo Request · id 496 / seq 4",
+        "ms": 1810.971
+      },
+      {
+        "epoch": 1797055697.490338,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 496 / seq 4",
+        "ms": 1811.285
+      }
+    ]
+  },
+  "r010": {
+    "verdict": "forwarding_off",
+    "stage": "用户面上行转发",
+    "reason": "N3 和 ogstun 收到请求，DN 未见请求，UPF 主机 IPv4 转发关闭。",
+    "counts": {
+      "core": [
+        4,
+        0
+      ],
+      "tun": [
+        4,
+        0
+      ],
+      "dn": [
+        0,
+        0
+      ]
+    },
+    "next": "在 UPF 命名空间读 sysctl net.ipv4.ip_forward，恢复为 1 后复抓 ogstun 与 DN，核查 FORWARD 链。",
+    "timeline": [
+      {
+        "epoch": 1797055700.466941,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 10",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055700.512412,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 10",
+        "ms": 45.471
+      },
+      {
+        "epoch": 1797055700.57343,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 10",
+        "ms": 106.489
+      },
+      {
+        "epoch": 1797055700.739161,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 10",
+        "ms": 272.22
+      },
+      {
+        "epoch": 1797055700.945632,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 10",
+        "ms": 478.691
+      },
+      {
+        "epoch": 1797055700.945632,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 478.691
+      },
+      {
+        "epoch": 1797055700.946,
+        "source": "amf.log:19",
+        "text": "12/12 06:08:20.946: [gmm] INFO: [imsi-999708741574126] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 479.059
+      },
+      {
+        "epoch": 1797055701.044372,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 577.431
+      },
+      {
+        "epoch": 1797055701.04723,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 580.289
+      },
+      {
+        "epoch": 1797055701.057047,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.9",
+        "ms": 590.106
+      },
+      {
+        "epoch": 1797055701.091119,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 624.178
+      },
+      {
+        "epoch": 1797055701.091951,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 625.01
+      },
+      {
+        "epoch": 1797055701.092,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:08:21.092] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.9] is up.",
+        "ms": 625.059
+      },
+      {
+        "epoch": 1797055701.6026685,
+        "source": "state.json",
+        "text": "ip_forward=0 · DN route get 10.45.0.9 → 10.45.0.9 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1135.727
+      },
+      {
+        "epoch": 1797055701.63277,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x00000ca5 · Echo Request · id 517 / seq 1",
+        "ms": 1165.829
+      },
+      {
+        "epoch": 1797055701.63328,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 517 / seq 1",
+        "ms": 1166.339
+      },
+      {
+        "epoch": 1797055701.877432,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x00000ca5 · Echo Request · id 517 / seq 2",
+        "ms": 1410.491
+      },
+      {
+        "epoch": 1797055701.877918,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 517 / seq 2",
+        "ms": 1410.977
+      },
+      {
+        "epoch": 1797055702.118746,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x00000ca5 · Echo Request · id 517 / seq 3",
+        "ms": 1651.805
+      },
+      {
+        "epoch": 1797055702.119918,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 517 / seq 3",
+        "ms": 1652.977
+      },
+      {
+        "epoch": 1797055702.366617,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x00000ca5 · Echo Request · id 517 / seq 4",
+        "ms": 1899.676
+      },
+      {
+        "epoch": 1797055702.368751,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 517 / seq 4",
+        "ms": 1901.81
+      }
+    ]
+  },
+  "r011": {
+    "verdict": "healthy",
+    "stage": "通流完成",
+    "reason": "5/5 组 ICMP 请求与回复在三个观测点完整匹配。",
+    "counts": {
+      "core": [
+        5,
+        5
+      ],
+      "tun": [
+        5,
+        5
+      ],
+      "dn": [
+        5,
+        5
+      ]
+    },
+    "next": "已验证 ICMP 双向通流。若业务仍失败，单独复测 DNS、目标端口及 MTU。",
+    "timeline": [
+      {
+        "epoch": 1797055705.288927,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 11",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055705.333109,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 11",
+        "ms": 44.182
+      },
+      {
+        "epoch": 1797055705.378262,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 11",
+        "ms": 89.335
+      },
+      {
+        "epoch": 1797055705.505066,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 11",
+        "ms": 216.139
+      },
+      {
+        "epoch": 1797055705.71168,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 11",
+        "ms": 422.753
+      },
+      {
+        "epoch": 1797055705.71168,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 422.753
+      },
+      {
+        "epoch": 1797055705.712,
+        "source": "amf.log:19",
+        "text": "12/12 06:08:25.712: [gmm] INFO: [imsi-999703396114931] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 423.073
+      },
+      {
+        "epoch": 1797055705.778812,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 489.885
+      },
+      {
+        "epoch": 1797055705.780622,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 491.695
+      },
+      {
+        "epoch": 1797055705.788918,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.10",
+        "ms": 499.991
+      },
+      {
+        "epoch": 1797055705.808838,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 519.911
+      },
+      {
+        "epoch": 1797055705.809751,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 520.824
+      },
+      {
+        "epoch": 1797055705.813,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:08:25.813] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.10] is up.",
+        "ms": 524.073
+      },
+      {
+        "epoch": 1797055706.338731,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.10 → 10.45.0.10 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1049.804
+      },
+      {
+        "epoch": 1797055706.368567,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x000001e0 · Echo Request · id 538 / seq 1",
+        "ms": 1079.64
+      },
+      {
+        "epoch": 1797055706.369295,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 538 / seq 1",
+        "ms": 1080.368
+      },
+      {
+        "epoch": 1797055706.369571,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 538 / seq 1",
+        "ms": 1080.644
+      },
+      {
+        "epoch": 1797055706.369859,
+        "source": "dn.pcap #2",
+        "text": "Echo Reply · id 538 / seq 1",
+        "ms": 1080.932
+      },
+      {
+        "epoch": 1797055706.36991,
+        "source": "tun.pcap #2",
+        "text": "Echo Reply · id 538 / seq 1",
+        "ms": 1080.983
+      },
+      {
+        "epoch": 1797055706.370221,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x00000009 · Echo Reply · id 538 / seq 1",
+        "ms": 1081.294
+      },
+      {
+        "epoch": 1797055706.608985,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x000001e0 · Echo Request · id 538 / seq 2",
+        "ms": 1320.058
+      },
+      {
+        "epoch": 1797055706.609349,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 538 / seq 2",
+        "ms": 1320.422
+      },
+      {
+        "epoch": 1797055706.609483,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 538 / seq 2",
+        "ms": 1320.556
+      },
+      {
+        "epoch": 1797055706.609789,
+        "source": "dn.pcap #4",
+        "text": "Echo Reply · id 538 / seq 2",
+        "ms": 1320.862
+      },
+      {
+        "epoch": 1797055706.609835,
+        "source": "tun.pcap #4",
+        "text": "Echo Reply · id 538 / seq 2",
+        "ms": 1320.908
+      },
+      {
+        "epoch": 1797055706.610071,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x00000009 · Echo Reply · id 538 / seq 2",
+        "ms": 1321.144
+      },
+      {
+        "epoch": 1797055706.850233,
+        "source": "core.pcap #25",
+        "text": "GTP-U 0x000001e0 · Echo Request · id 538 / seq 3",
+        "ms": 1561.306
+      },
+      {
+        "epoch": 1797055706.85055,
+        "source": "tun.pcap #5",
+        "text": "Echo Request · id 538 / seq 3",
+        "ms": 1561.623
+      },
+      {
+        "epoch": 1797055706.850665,
+        "source": "dn.pcap #5",
+        "text": "Echo Request · id 538 / seq 3",
+        "ms": 1561.738
+      },
+      {
+        "epoch": 1797055706.850821,
+        "source": "dn.pcap #6",
+        "text": "Echo Reply · id 538 / seq 3",
+        "ms": 1561.894
+      },
+      {
+        "epoch": 1797055706.850864,
+        "source": "tun.pcap #6",
+        "text": "Echo Reply · id 538 / seq 3",
+        "ms": 1561.937
+      },
+      {
+        "epoch": 1797055706.851073,
+        "source": "core.pcap #26",
+        "text": "GTP-U 0x00000009 · Echo Reply · id 538 / seq 3",
+        "ms": 1562.146
+      },
+      {
+        "epoch": 1797055707.091178,
+        "source": "core.pcap #27",
+        "text": "GTP-U 0x000001e0 · Echo Request · id 538 / seq 4",
+        "ms": 1802.251
+      },
+      {
+        "epoch": 1797055707.09148,
+        "source": "tun.pcap #7",
+        "text": "Echo Request · id 538 / seq 4",
+        "ms": 1802.553
+      },
+      {
+        "epoch": 1797055707.091746,
+        "source": "dn.pcap #7",
+        "text": "Echo Request · id 538 / seq 4",
+        "ms": 1802.819
+      },
+      {
+        "epoch": 1797055707.091886,
+        "source": "dn.pcap #8",
+        "text": "Echo Reply · id 538 / seq 4",
+        "ms": 1802.959
+      },
+      {
+        "epoch": 1797055707.091926,
+        "source": "tun.pcap #8",
+        "text": "Echo Reply · id 538 / seq 4",
+        "ms": 1802.999
+      },
+      {
+        "epoch": 1797055707.09219,
+        "source": "core.pcap #28",
+        "text": "GTP-U 0x00000009 · Echo Reply · id 538 / seq 4",
+        "ms": 1803.263
+      },
+      {
+        "epoch": 1797055707.332361,
+        "source": "core.pcap #29",
+        "text": "GTP-U 0x000001e0 · Echo Request · id 538 / seq 5",
+        "ms": 2043.434
+      },
+      {
+        "epoch": 1797055707.332655,
+        "source": "tun.pcap #9",
+        "text": "Echo Request · id 538 / seq 5",
+        "ms": 2043.728
+      },
+      {
+        "epoch": 1797055707.332824,
+        "source": "dn.pcap #9",
+        "text": "Echo Request · id 538 / seq 5",
+        "ms": 2043.897
+      },
+      {
+        "epoch": 1797055707.332957,
+        "source": "dn.pcap #10",
+        "text": "Echo Reply · id 538 / seq 5",
+        "ms": 2044.03
+      },
+      {
+        "epoch": 1797055707.332998,
+        "source": "tun.pcap #10",
+        "text": "Echo Reply · id 538 / seq 5",
+        "ms": 2044.071
+      },
+      {
+        "epoch": 1797055707.3332,
+        "source": "core.pcap #30",
+        "text": "GTP-U 0x00000009 · Echo Reply · id 538 / seq 5",
+        "ms": 2044.273
+      }
+    ]
+  },
+  "r012": {
+    "verdict": "healthy",
+    "stage": "通流完成",
+    "reason": "4/4 组 ICMP 请求与回复在三个观测点完整匹配。",
+    "counts": {
+      "core": [
+        4,
+        4
+      ],
+      "tun": [
+        4,
+        4
+      ],
+      "dn": [
+        4,
+        4
+      ]
+    },
+    "next": "已验证 ICMP 双向通流。若业务仍失败，单独复测 DNS、目标端口及 MTU。",
+    "timeline": [
+      {
+        "epoch": 1797055709.140937,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 12",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055709.182651,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 12",
+        "ms": 41.714
+      },
+      {
+        "epoch": 1797055709.229377,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 12",
+        "ms": 88.44
+      },
+      {
+        "epoch": 1797055709.359733,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 12",
+        "ms": 218.796
+      },
+      {
+        "epoch": 1797055709.56364,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 12",
+        "ms": 422.703
+      },
+      {
+        "epoch": 1797055709.56364,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 422.703
+      },
+      {
+        "epoch": 1797055709.564,
+        "source": "amf.log:19",
+        "text": "12/12 06:08:29.564: [gmm] INFO: [imsi-999704283854034] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 423.063
+      },
+      {
+        "epoch": 1797055709.649667,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 508.73
+      },
+      {
+        "epoch": 1797055709.651615,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 510.678
+      },
+      {
+        "epoch": 1797055709.660562,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.11",
+        "ms": 519.625
+      },
+      {
+        "epoch": 1797055709.685027,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 544.09
+      },
+      {
+        "epoch": 1797055709.685951,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 545.014
+      },
+      {
+        "epoch": 1797055709.692,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:08:29.692] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.11] is up.",
+        "ms": 551.063
+      },
+      {
+        "epoch": 1797055710.2172585,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.11 → 10.45.0.11 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1076.321
+      },
+      {
+        "epoch": 1797055710.246455,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x000009fd · Echo Request · id 559 / seq 1",
+        "ms": 1105.518
+      },
+      {
+        "epoch": 1797055710.24698,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 559 / seq 1",
+        "ms": 1106.043
+      },
+      {
+        "epoch": 1797055710.247431,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 559 / seq 1",
+        "ms": 1106.494
+      },
+      {
+        "epoch": 1797055710.247724,
+        "source": "dn.pcap #2",
+        "text": "Echo Reply · id 559 / seq 1",
+        "ms": 1106.787
+      },
+      {
+        "epoch": 1797055710.247783,
+        "source": "tun.pcap #2",
+        "text": "Echo Reply · id 559 / seq 1",
+        "ms": 1106.846
+      },
+      {
+        "epoch": 1797055710.24811,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x0000000a · Echo Reply · id 559 / seq 1",
+        "ms": 1107.173
+      },
+      {
+        "epoch": 1797055710.487674,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x000009fd · Echo Request · id 559 / seq 2",
+        "ms": 1346.737
+      },
+      {
+        "epoch": 1797055710.488171,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 559 / seq 2",
+        "ms": 1347.234
+      },
+      {
+        "epoch": 1797055710.488359,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 559 / seq 2",
+        "ms": 1347.422
+      },
+      {
+        "epoch": 1797055710.488563,
+        "source": "dn.pcap #4",
+        "text": "Echo Reply · id 559 / seq 2",
+        "ms": 1347.626
+      },
+      {
+        "epoch": 1797055710.488623,
+        "source": "tun.pcap #4",
+        "text": "Echo Reply · id 559 / seq 2",
+        "ms": 1347.686
+      },
+      {
+        "epoch": 1797055710.489333,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x0000000a · Echo Reply · id 559 / seq 2",
+        "ms": 1348.396
+      },
+      {
+        "epoch": 1797055710.728265,
+        "source": "core.pcap #25",
+        "text": "GTP-U 0x000009fd · Echo Request · id 559 / seq 3",
+        "ms": 1587.328
+      },
+      {
+        "epoch": 1797055710.728567,
+        "source": "tun.pcap #5",
+        "text": "Echo Request · id 559 / seq 3",
+        "ms": 1587.63
+      },
+      {
+        "epoch": 1797055710.728749,
+        "source": "dn.pcap #5",
+        "text": "Echo Request · id 559 / seq 3",
+        "ms": 1587.812
+      },
+      {
+        "epoch": 1797055710.728886,
+        "source": "dn.pcap #6",
+        "text": "Echo Reply · id 559 / seq 3",
+        "ms": 1587.949
+      },
+      {
+        "epoch": 1797055710.728927,
+        "source": "tun.pcap #6",
+        "text": "Echo Reply · id 559 / seq 3",
+        "ms": 1587.99
+      },
+      {
+        "epoch": 1797055710.729146,
+        "source": "core.pcap #26",
+        "text": "GTP-U 0x0000000a · Echo Reply · id 559 / seq 3",
+        "ms": 1588.209
+      },
+      {
+        "epoch": 1797055710.968849,
+        "source": "core.pcap #27",
+        "text": "GTP-U 0x000009fd · Echo Request · id 559 / seq 4",
+        "ms": 1827.912
+      },
+      {
+        "epoch": 1797055710.969173,
+        "source": "tun.pcap #7",
+        "text": "Echo Request · id 559 / seq 4",
+        "ms": 1828.236
+      },
+      {
+        "epoch": 1797055710.969291,
+        "source": "dn.pcap #7",
+        "text": "Echo Request · id 559 / seq 4",
+        "ms": 1828.354
+      },
+      {
+        "epoch": 1797055710.969489,
+        "source": "dn.pcap #8",
+        "text": "Echo Reply · id 559 / seq 4",
+        "ms": 1828.552
+      },
+      {
+        "epoch": 1797055710.969747,
+        "source": "tun.pcap #8",
+        "text": "Echo Reply · id 559 / seq 4",
+        "ms": 1828.81
+      },
+      {
+        "epoch": 1797055710.969975,
+        "source": "core.pcap #28",
+        "text": "GTP-U 0x0000000a · Echo Reply · id 559 / seq 4",
+        "ms": 1829.038
+      }
+    ]
+  },
+  "r013": {
+    "verdict": "dnn_mismatch",
+    "stage": "PDU 会话建立",
+    "reason": "注册完成。请求 lab，签约为 internet，AMF 返回 5GMM 91。",
+    "counts": {},
+    "next": "核对 nr-ue sessions[].apn 与该 SUPI 在 SST 1 下的签约 DNN，统一为 internet 后重新注册。",
+    "timeline": [
+      {
+        "epoch": 1797055712.764112,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 13",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055712.822611,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 13",
+        "ms": 58.499
+      },
+      {
+        "epoch": 1797055712.879644,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 13",
+        "ms": 115.532
+      },
+      {
+        "epoch": 1797055713.016604,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 13",
+        "ms": 252.492
+      },
+      {
+        "epoch": 1797055713.223937,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 13",
+        "ms": 459.825
+      },
+      {
+        "epoch": 1797055713.223937,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · lab ",
+        "ms": 459.825
+      },
+      {
+        "epoch": 1797055713.223937,
+        "source": "state.json",
+        "text": "签约 SST 1 · internet",
+        "ms": 459.825
+      },
+      {
+        "epoch": 1797055713.224,
+        "source": "amf.log:19",
+        "text": "12/12 06:08:33.224: [gmm] INFO: [imsi-999707669917513] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 459.888
+      },
+      {
+        "epoch": 1797055713.227,
+        "source": "amf.log:24",
+        "text": "12/12 06:08:33.227: [gmm] WARNING: [imsi-999707669917513] Ue requested DNN \"lab\" Not Supported OR Not Subscribed in the Slice (../src/amf/gmm-handler.c:1417)",
+        "ms": 462.888
+      },
+      {
+        "epoch": 1797055713.228277,
+        "source": "core.pcap #13",
+        "text": "5GMM Status · cause 91 · RAN UE 13",
+        "ms": 464.165
+      },
+      {
+        "epoch": 1797055713.231,
+        "source": "ue.log:32",
+        "text": "[2026-12-12 06:08:33.231] [nas] [error] MM status received with cause [DNN_NOT_SUPPORTED_OR_NOT_SUBSCRIBED]",
+        "ms": 466.888
+      }
+    ]
+  },
+  "r014": {
+    "verdict": "return_missing",
+    "stage": "用户面回程",
+    "reason": "请求全部抵达 DN，DN 到 UE 的路由查询返回不可达。",
+    "counts": {
+      "core": [
+        5,
+        0
+      ],
+      "tun": [
+        5,
+        0
+      ],
+      "dn": [
+        5,
+        0
+      ]
+    },
+    "next": "在 DN 执行 ip -n dn route get 10.45.0.12。本拓扑应经 198.51.100.1 返回 10.45.0.0/16，补路由后核对回复。",
+    "timeline": [
+      {
+        "epoch": 1797055715.439889,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 14",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055715.486166,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 14",
+        "ms": 46.277
+      },
+      {
+        "epoch": 1797055715.541131,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 14",
+        "ms": 101.242
+      },
+      {
+        "epoch": 1797055715.689103,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 14",
+        "ms": 249.214
+      },
+      {
+        "epoch": 1797055715.895726,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 14",
+        "ms": 455.837
+      },
+      {
+        "epoch": 1797055715.895726,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 455.837
+      },
+      {
+        "epoch": 1797055715.897,
+        "source": "amf.log:19",
+        "text": "12/12 06:08:35.897: [gmm] INFO: [imsi-999701460595197] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 457.111
+      },
+      {
+        "epoch": 1797055715.969197,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 529.308
+      },
+      {
+        "epoch": 1797055715.972208,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 532.319
+      },
+      {
+        "epoch": 1797055715.980405,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.12",
+        "ms": 540.516
+      },
+      {
+        "epoch": 1797055716.006807,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 566.918
+      },
+      {
+        "epoch": 1797055716.008622,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 568.733
+      },
+      {
+        "epoch": 1797055716.016,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:08:36.016] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.12] is up.",
+        "ms": 576.111
+      },
+      {
+        "epoch": 1797055716.5492103,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.12 → RTNETLINK answers: Network is unreachable",
+        "ms": 1109.321
+      },
+      {
+        "epoch": 1797055716.584807,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x00000395 · Echo Request · id 598 / seq 1",
+        "ms": 1144.918
+      },
+      {
+        "epoch": 1797055716.585272,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 598 / seq 1",
+        "ms": 1145.383
+      },
+      {
+        "epoch": 1797055716.585836,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 598 / seq 1",
+        "ms": 1145.947
+      },
+      {
+        "epoch": 1797055716.825933,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x00000395 · Echo Request · id 598 / seq 2",
+        "ms": 1386.044
+      },
+      {
+        "epoch": 1797055716.826568,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 598 / seq 2",
+        "ms": 1386.679
+      },
+      {
+        "epoch": 1797055716.826814,
+        "source": "dn.pcap #2",
+        "text": "Echo Request · id 598 / seq 2",
+        "ms": 1386.925
+      },
+      {
+        "epoch": 1797055717.06962,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x00000395 · Echo Request · id 598 / seq 3",
+        "ms": 1629.731
+      },
+      {
+        "epoch": 1797055717.069989,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 598 / seq 3",
+        "ms": 1630.1
+      },
+      {
+        "epoch": 1797055717.070213,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 598 / seq 3",
+        "ms": 1630.324
+      },
+      {
+        "epoch": 1797055717.31406,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x00000395 · Echo Request · id 598 / seq 4",
+        "ms": 1874.171
+      },
+      {
+        "epoch": 1797055717.314368,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 598 / seq 4",
+        "ms": 1874.479
+      },
+      {
+        "epoch": 1797055717.314792,
+        "source": "dn.pcap #4",
+        "text": "Echo Request · id 598 / seq 4",
+        "ms": 1874.903
+      },
+      {
+        "epoch": 1797055717.557664,
+        "source": "core.pcap #25",
+        "text": "GTP-U 0x00000395 · Echo Request · id 598 / seq 5",
+        "ms": 2117.775
+      },
+      {
+        "epoch": 1797055717.558153,
+        "source": "tun.pcap #5",
+        "text": "Echo Request · id 598 / seq 5",
+        "ms": 2118.264
+      },
+      {
+        "epoch": 1797055717.558252,
+        "source": "dn.pcap #5",
+        "text": "Echo Request · id 598 / seq 5",
+        "ms": 2118.363
+      }
+    ]
+  },
+  "r015": {
+    "verdict": "unknown",
+    "stage": "DN 应答",
+    "reason": "请求已到，回程路由存在，未见回复。",
+    "counts": {
+      "core": [
+        5,
+        0
+      ],
+      "tun": [
+        5,
+        0
+      ],
+      "dn": [
+        5,
+        0
+      ]
+    },
+    "next": "检查 DN 的 icmp_echo_ignore_all、主机防火墙和服务响应。",
+    "timeline": [
+      {
+        "epoch": 1797055720.411179,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 15",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055720.454954,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 15",
+        "ms": 43.775
+      },
+      {
+        "epoch": 1797055720.505203,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 15",
+        "ms": 94.024
+      },
+      {
+        "epoch": 1797055720.63677,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 15",
+        "ms": 225.591
+      },
+      {
+        "epoch": 1797055720.839843,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 15",
+        "ms": 428.664
+      },
+      {
+        "epoch": 1797055720.839843,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 428.664
+      },
+      {
+        "epoch": 1797055720.84,
+        "source": "amf.log:19",
+        "text": "12/12 06:08:40.840: [gmm] INFO: [imsi-999705891251500] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 428.821
+      },
+      {
+        "epoch": 1797055720.909963,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 498.784
+      },
+      {
+        "epoch": 1797055720.912881,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 501.702
+      },
+      {
+        "epoch": 1797055720.921892,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.13",
+        "ms": 510.713
+      },
+      {
+        "epoch": 1797055720.94264,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 531.461
+      },
+      {
+        "epoch": 1797055720.943945,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 532.766
+      },
+      {
+        "epoch": 1797055720.947,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:08:40.947] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.13] is up.",
+        "ms": 535.821
+      },
+      {
+        "epoch": 1797055721.475918,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.13 → 10.45.0.13 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1064.739
+      },
+      {
+        "epoch": 1797055721.536953,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x000009e0 · Echo Request · id 620 / seq 1",
+        "ms": 1125.774
+      },
+      {
+        "epoch": 1797055721.538019,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 620 / seq 1",
+        "ms": 1126.84
+      },
+      {
+        "epoch": 1797055721.538842,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 620 / seq 1",
+        "ms": 1127.663
+      },
+      {
+        "epoch": 1797055721.745677,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x000009e0 · Echo Request · id 620 / seq 2",
+        "ms": 1334.498
+      },
+      {
+        "epoch": 1797055721.746354,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 620 / seq 2",
+        "ms": 1335.175
+      },
+      {
+        "epoch": 1797055721.746447,
+        "source": "dn.pcap #2",
+        "text": "Echo Request · id 620 / seq 2",
+        "ms": 1335.268
+      },
+      {
+        "epoch": 1797055721.989626,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x000009e0 · Echo Request · id 620 / seq 3",
+        "ms": 1578.447
+      },
+      {
+        "epoch": 1797055721.990158,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 620 / seq 3",
+        "ms": 1578.979
+      },
+      {
+        "epoch": 1797055721.990254,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 620 / seq 3",
+        "ms": 1579.075
+      },
+      {
+        "epoch": 1797055722.234074,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x000009e0 · Echo Request · id 620 / seq 4",
+        "ms": 1822.895
+      },
+      {
+        "epoch": 1797055722.234442,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 620 / seq 4",
+        "ms": 1823.263
+      },
+      {
+        "epoch": 1797055722.23461,
+        "source": "dn.pcap #4",
+        "text": "Echo Request · id 620 / seq 4",
+        "ms": 1823.431
+      },
+      {
+        "epoch": 1797055722.477603,
+        "source": "core.pcap #25",
+        "text": "GTP-U 0x000009e0 · Echo Request · id 620 / seq 5",
+        "ms": 2066.424
+      },
+      {
+        "epoch": 1797055722.478126,
+        "source": "tun.pcap #5",
+        "text": "Echo Request · id 620 / seq 5",
+        "ms": 2066.947
+      },
+      {
+        "epoch": 1797055722.478226,
+        "source": "dn.pcap #5",
+        "text": "Echo Request · id 620 / seq 5",
+        "ms": 2067.047
+      }
+    ]
+  },
+  "r016": {
+    "verdict": "unknown",
+    "stage": "DN 应答",
+    "reason": "请求已到，回程路由存在，未见回复。",
+    "counts": {
+      "core": [
+        5,
+        0
+      ],
+      "tun": [
+        5,
+        0
+      ],
+      "dn": [
+        5,
+        0
+      ]
+    },
+    "next": "检查 DN 的 icmp_echo_ignore_all、主机防火墙和服务响应。",
+    "timeline": [
+      {
+        "epoch": 1797055776.67492,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 1",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055776.786437,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 1",
+        "ms": 111.517
+      },
+      {
+        "epoch": 1797055776.910607,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 1",
+        "ms": 235.687
+      },
+      {
+        "epoch": 1797055777.124737,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 1",
+        "ms": 449.817
+      },
+      {
+        "epoch": 1797055777.335604,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 1",
+        "ms": 660.684
+      },
+      {
+        "epoch": 1797055777.335604,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 660.684
+      },
+      {
+        "epoch": 1797055777.336,
+        "source": "amf.log:19",
+        "text": "12/12 06:09:37.336: [gmm] INFO: [imsi-999702165961232] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 661.08
+      },
+      {
+        "epoch": 1797055777.478894,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 803.974
+      },
+      {
+        "epoch": 1797055777.491703,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 816.783
+      },
+      {
+        "epoch": 1797055777.514515,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.2",
+        "ms": 839.595
+      },
+      {
+        "epoch": 1797055777.548009,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 873.089
+      },
+      {
+        "epoch": 1797055777.550405,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 875.485
+      },
+      {
+        "epoch": 1797055777.561,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:09:37.561] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.2] is up.",
+        "ms": 886.08
+      },
+      {
+        "epoch": 1797055778.1518705,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.2 → 10.45.0.2 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1476.95
+      },
+      {
+        "epoch": 1797055778.190036,
+        "source": "core.pcap #25",
+        "text": "GTP-U 0x00000308 · Echo Request · id 331 / seq 1",
+        "ms": 1515.116
+      },
+      {
+        "epoch": 1797055778.193204,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 331 / seq 1",
+        "ms": 1518.284
+      },
+      {
+        "epoch": 1797055778.194276,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 331 / seq 1",
+        "ms": 1519.356
+      },
+      {
+        "epoch": 1797055778.434284,
+        "source": "core.pcap #26",
+        "text": "GTP-U 0x00000308 · Echo Request · id 331 / seq 2",
+        "ms": 1759.364
+      },
+      {
+        "epoch": 1797055778.434696,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 331 / seq 2",
+        "ms": 1759.776
+      },
+      {
+        "epoch": 1797055778.435691,
+        "source": "dn.pcap #2",
+        "text": "Echo Request · id 331 / seq 2",
+        "ms": 1760.771
+      },
+      {
+        "epoch": 1797055778.681228,
+        "source": "core.pcap #27",
+        "text": "GTP-U 0x00000308 · Echo Request · id 331 / seq 3",
+        "ms": 2006.308
+      },
+      {
+        "epoch": 1797055778.681568,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 331 / seq 3",
+        "ms": 2006.648
+      },
+      {
+        "epoch": 1797055778.681673,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 331 / seq 3",
+        "ms": 2006.753
+      },
+      {
+        "epoch": 1797055778.922335,
+        "source": "core.pcap #28",
+        "text": "GTP-U 0x00000308 · Echo Request · id 331 / seq 4",
+        "ms": 2247.415
+      },
+      {
+        "epoch": 1797055778.922841,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 331 / seq 4",
+        "ms": 2247.921
+      },
+      {
+        "epoch": 1797055778.922951,
+        "source": "dn.pcap #4",
+        "text": "Echo Request · id 331 / seq 4",
+        "ms": 2248.031
+      },
+      {
+        "epoch": 1797055779.16598,
+        "source": "core.pcap #29",
+        "text": "GTP-U 0x00000308 · Echo Request · id 331 / seq 5",
+        "ms": 2491.06
+      },
+      {
+        "epoch": 1797055779.16641,
+        "source": "tun.pcap #5",
+        "text": "Echo Request · id 331 / seq 5",
+        "ms": 2491.49
+      },
+      {
+        "epoch": 1797055779.166514,
+        "source": "dn.pcap #5",
+        "text": "Echo Request · id 331 / seq 5",
+        "ms": 2491.594
+      }
+    ]
+  },
+  "r017": {
+    "verdict": "unknown",
+    "stage": "DN 应答",
+    "reason": "请求已到，回程路由存在，未见回复。",
+    "counts": {
+      "core": [
+        5,
+        0
+      ],
+      "tun": [
+        5,
+        0
+      ],
+      "dn": [
+        5,
+        0
+      ]
+    },
+    "next": "检查 DN 的 icmp_echo_ignore_all、主机防火墙和服务响应。",
+    "timeline": [
+      {
+        "epoch": 1797055782.012957,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 2",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055782.056878,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 2",
+        "ms": 43.921
+      },
+      {
+        "epoch": 1797055782.128434,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 2",
+        "ms": 115.477
+      },
+      {
+        "epoch": 1797055782.265822,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 2",
+        "ms": 252.865
+      },
+      {
+        "epoch": 1797055782.47145,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 2",
+        "ms": 458.493
+      },
+      {
+        "epoch": 1797055782.47145,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 458.493
+      },
+      {
+        "epoch": 1797055782.472,
+        "source": "amf.log:19",
+        "text": "12/12 06:09:42.472: [gmm] INFO: [imsi-999702747107597] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 459.043
+      },
+      {
+        "epoch": 1797055782.544814,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 531.857
+      },
+      {
+        "epoch": 1797055782.54673,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 533.773
+      },
+      {
+        "epoch": 1797055782.555798,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.3",
+        "ms": 542.841
+      },
+      {
+        "epoch": 1797055782.577865,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 564.908
+      },
+      {
+        "epoch": 1797055782.578996,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 566.039
+      },
+      {
+        "epoch": 1797055782.581,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:09:42.581] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.3] is up.",
+        "ms": 568.043
+      },
+      {
+        "epoch": 1797055783.1718335,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.3 → 10.45.0.3 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1158.876
+      },
+      {
+        "epoch": 1797055783.201528,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x000004f8 · Echo Request · id 353 / seq 1",
+        "ms": 1188.571
+      },
+      {
+        "epoch": 1797055783.202017,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 353 / seq 1",
+        "ms": 1189.06
+      },
+      {
+        "epoch": 1797055783.202215,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 353 / seq 1",
+        "ms": 1189.258
+      },
+      {
+        "epoch": 1797055783.445528,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x000004f8 · Echo Request · id 353 / seq 2",
+        "ms": 1432.571
+      },
+      {
+        "epoch": 1797055783.445958,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 353 / seq 2",
+        "ms": 1433.001
+      },
+      {
+        "epoch": 1797055783.446067,
+        "source": "dn.pcap #2",
+        "text": "Echo Request · id 353 / seq 2",
+        "ms": 1433.11
+      },
+      {
+        "epoch": 1797055783.689376,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x000004f8 · Echo Request · id 353 / seq 3",
+        "ms": 1676.419
+      },
+      {
+        "epoch": 1797055783.689765,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 353 / seq 3",
+        "ms": 1676.808
+      },
+      {
+        "epoch": 1797055783.689871,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 353 / seq 3",
+        "ms": 1676.914
+      },
+      {
+        "epoch": 1797055783.933214,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x000004f8 · Echo Request · id 353 / seq 4",
+        "ms": 1920.257
+      },
+      {
+        "epoch": 1797055783.933568,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 353 / seq 4",
+        "ms": 1920.611
+      },
+      {
+        "epoch": 1797055783.933723,
+        "source": "dn.pcap #4",
+        "text": "Echo Request · id 353 / seq 4",
+        "ms": 1920.766
+      },
+      {
+        "epoch": 1797055784.177321,
+        "source": "core.pcap #25",
+        "text": "GTP-U 0x000004f8 · Echo Request · id 353 / seq 5",
+        "ms": 2164.364
+      },
+      {
+        "epoch": 1797055784.177646,
+        "source": "tun.pcap #5",
+        "text": "Echo Request · id 353 / seq 5",
+        "ms": 2164.689
+      },
+      {
+        "epoch": 1797055784.177768,
+        "source": "dn.pcap #5",
+        "text": "Echo Request · id 353 / seq 5",
+        "ms": 2164.811
+      }
+    ]
+  },
+  "r018": {
+    "verdict": "forwarding_off",
+    "stage": "用户面上行转发",
+    "reason": "N3 和 ogstun 收到请求，DN 未见请求，UPF 主机 IPv4 转发关闭。",
+    "counts": {
+      "core": [
+        4,
+        0
+      ],
+      "tun": [
+        4,
+        0
+      ],
+      "dn": [
+        0,
+        0
+      ]
+    },
+    "next": "在 UPF 命名空间读 sysctl net.ipv4.ip_forward，恢复为 1 后复抓 ogstun 与 DN，核查 FORWARD 链。",
+    "timeline": [
+      {
+        "epoch": 1797055787.014643,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 3",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055787.063227,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 3",
+        "ms": 48.584
+      },
+      {
+        "epoch": 1797055787.126778,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 3",
+        "ms": 112.135
+      },
+      {
+        "epoch": 1797055787.265232,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 3",
+        "ms": 250.589
+      },
+      {
+        "epoch": 1797055787.471457,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 3",
+        "ms": 456.814
+      },
+      {
+        "epoch": 1797055787.471457,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 456.814
+      },
+      {
+        "epoch": 1797055787.472,
+        "source": "amf.log:19",
+        "text": "12/12 06:09:47.472: [gmm] INFO: [imsi-999704432016642] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 457.357
+      },
+      {
+        "epoch": 1797055787.545633,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 530.99
+      },
+      {
+        "epoch": 1797055787.547684,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 533.041
+      },
+      {
+        "epoch": 1797055787.555813,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.4",
+        "ms": 541.17
+      },
+      {
+        "epoch": 1797055787.5782,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 563.557
+      },
+      {
+        "epoch": 1797055787.579408,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 564.765
+      },
+      {
+        "epoch": 1797055787.581,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:09:47.581] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.4] is up.",
+        "ms": 566.357
+      },
+      {
+        "epoch": 1797055788.066926,
+        "source": "state.json",
+        "text": "ip_forward=0 · DN route get 10.45.0.4 → 10.45.0.4 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1052.283
+      },
+      {
+        "epoch": 1797055788.097038,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x00000378 · Echo Request · id 374 / seq 1",
+        "ms": 1082.395
+      },
+      {
+        "epoch": 1797055788.097582,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 374 / seq 1",
+        "ms": 1082.939
+      },
+      {
+        "epoch": 1797055788.337419,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x00000378 · Echo Request · id 374 / seq 2",
+        "ms": 1322.776
+      },
+      {
+        "epoch": 1797055788.337978,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 374 / seq 2",
+        "ms": 1323.335
+      },
+      {
+        "epoch": 1797055788.581637,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x00000378 · Echo Request · id 374 / seq 3",
+        "ms": 1566.994
+      },
+      {
+        "epoch": 1797055788.582107,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 374 / seq 3",
+        "ms": 1567.464
+      },
+      {
+        "epoch": 1797055788.825447,
+        "source": "core.pcap #28",
+        "text": "GTP-U 0x00000378 · Echo Request · id 374 / seq 4",
+        "ms": 1810.804
+      },
+      {
+        "epoch": 1797055788.825876,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 374 / seq 4",
+        "ms": 1811.233
+      }
+    ]
+  },
+  "r019": {
+    "verdict": "return_missing",
+    "stage": "用户面回程",
+    "reason": "请求全部抵达 DN，DN 到 UE 的路由查询返回不可达。",
+    "counts": {
+      "core": [
+        3,
+        0
+      ],
+      "tun": [
+        3,
+        0
+      ],
+      "dn": [
+        3,
+        0
+      ]
+    },
+    "next": "在 DN 执行 ip -n dn route get 10.45.0.5。本拓扑应经 198.51.100.1 返回 10.45.0.0/16，补路由后核对回复。",
+    "timeline": [
+      {
+        "epoch": 1797055791.614849,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 4",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055791.661101,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 4",
+        "ms": 46.252
+      },
+      {
+        "epoch": 1797055791.707582,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 4",
+        "ms": 92.733
+      },
+      {
+        "epoch": 1797055791.850575,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 4",
+        "ms": 235.726
+      },
+      {
+        "epoch": 1797055792.058814,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 4",
+        "ms": 443.965
+      },
+      {
+        "epoch": 1797055792.058814,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 443.965
+      },
+      {
+        "epoch": 1797055792.059,
+        "source": "amf.log:19",
+        "text": "12/12 06:09:52.059: [gmm] INFO: [imsi-999707707693633] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 444.151
+      },
+      {
+        "epoch": 1797055792.171323,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 556.474
+      },
+      {
+        "epoch": 1797055792.174355,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 559.506
+      },
+      {
+        "epoch": 1797055792.183633,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.5",
+        "ms": 568.784
+      },
+      {
+        "epoch": 1797055792.218357,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 603.508
+      },
+      {
+        "epoch": 1797055792.219258,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 604.409
+      },
+      {
+        "epoch": 1797055792.221,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:09:52.221] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.5] is up.",
+        "ms": 606.151
+      },
+      {
+        "epoch": 1797055792.7039862,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.5 → RTNETLINK answers: Network is unreachable",
+        "ms": 1089.137
+      },
+      {
+        "epoch": 1797055792.743173,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x00000261 · Echo Request · id 396 / seq 1",
+        "ms": 1128.324
+      },
+      {
+        "epoch": 1797055792.743777,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 396 / seq 1",
+        "ms": 1128.928
+      },
+      {
+        "epoch": 1797055792.744077,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 396 / seq 1",
+        "ms": 1129.228
+      },
+      {
+        "epoch": 1797055792.986386,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x00000261 · Echo Request · id 396 / seq 2",
+        "ms": 1371.537
+      },
+      {
+        "epoch": 1797055792.986867,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 396 / seq 2",
+        "ms": 1372.018
+      },
+      {
+        "epoch": 1797055792.98699,
+        "source": "dn.pcap #2",
+        "text": "Echo Request · id 396 / seq 2",
+        "ms": 1372.141
+      },
+      {
+        "epoch": 1797055793.229797,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x00000261 · Echo Request · id 396 / seq 3",
+        "ms": 1614.948
+      },
+      {
+        "epoch": 1797055793.230319,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 396 / seq 3",
+        "ms": 1615.47
+      },
+      {
+        "epoch": 1797055793.230533,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 396 / seq 3",
+        "ms": 1615.684
+      }
+    ]
+  },
+  "r020": {
+    "verdict": "dnn_mismatch",
+    "stage": "PDU 会话建立",
+    "reason": "注册完成。请求 media，签约为 internet，AMF 返回 5GMM 91。",
+    "counts": {},
+    "next": "核对 nr-ue sessions[].apn 与该 SUPI 在 SST 1 下的签约 DNN，统一为 internet 后重新注册。",
+    "timeline": [
+      {
+        "epoch": 1797055796.077743,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 5",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055796.119633,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 5",
+        "ms": 41.89
+      },
+      {
+        "epoch": 1797055796.171914,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 5",
+        "ms": 94.171
+      },
+      {
+        "epoch": 1797055796.305027,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 5",
+        "ms": 227.284
+      },
+      {
+        "epoch": 1797055796.511788,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 5",
+        "ms": 434.045
+      },
+      {
+        "epoch": 1797055796.511788,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · media ",
+        "ms": 434.045
+      },
+      {
+        "epoch": 1797055796.511788,
+        "source": "state.json",
+        "text": "签约 SST 1 · internet",
+        "ms": 434.045
+      },
+      {
+        "epoch": 1797055796.512,
+        "source": "amf.log:19",
+        "text": "12/12 06:09:56.512: [gmm] INFO: [imsi-999707359562468] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 434.257
+      },
+      {
+        "epoch": 1797055796.516,
+        "source": "amf.log:24",
+        "text": "12/12 06:09:56.516: [gmm] WARNING: [imsi-999707359562468] Ue requested DNN \"media\" Not Supported OR Not Subscribed in the Slice (../src/amf/gmm-handler.c:1417)",
+        "ms": 438.257
+      },
+      {
+        "epoch": 1797055796.517901,
+        "source": "core.pcap #13",
+        "text": "5GMM Status · cause 91 · RAN UE 5",
+        "ms": 440.158
+      },
+      {
+        "epoch": 1797055796.521,
+        "source": "ue.log:32",
+        "text": "[2026-12-12 06:09:56.521] [nas] [error] MM status received with cause [DNN_NOT_SUPPORTED_OR_NOT_SUBSCRIBED]",
+        "ms": 443.257
+      }
+    ]
+  },
+  "r021": {
+    "verdict": "unknown",
+    "stage": "DN 应答",
+    "reason": "请求已到，回程路由存在，未见回复。",
+    "counts": {
+      "core": [
+        4,
+        0
+      ],
+      "tun": [
+        4,
+        0
+      ],
+      "dn": [
+        4,
+        0
+      ]
+    },
+    "next": "检查 DN 的 icmp_echo_ignore_all、主机防火墙和服务响应。",
+    "timeline": [
+      {
+        "epoch": 1797055798.912921,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 6",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055798.956989,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 6",
+        "ms": 44.068
+      },
+      {
+        "epoch": 1797055799.007654,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 6",
+        "ms": 94.733
+      },
+      {
+        "epoch": 1797055799.140549,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 6",
+        "ms": 227.628
+      },
+      {
+        "epoch": 1797055799.347398,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 6",
+        "ms": 434.477
+      },
+      {
+        "epoch": 1797055799.347398,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 434.477
+      },
+      {
+        "epoch": 1797055799.348,
+        "source": "amf.log:19",
+        "text": "12/12 06:09:59.348: [gmm] INFO: [imsi-999704276417266] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 435.079
+      },
+      {
+        "epoch": 1797055799.42155,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 508.629
+      },
+      {
+        "epoch": 1797055799.423548,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 510.627
+      },
+      {
+        "epoch": 1797055799.431381,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.6",
+        "ms": 518.46
+      },
+      {
+        "epoch": 1797055799.45293,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 540.009
+      },
+      {
+        "epoch": 1797055799.453663,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 540.742
+      },
+      {
+        "epoch": 1797055799.457,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:09:59.457] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.6] is up.",
+        "ms": 544.079
+      },
+      {
+        "epoch": 1797055799.9821432,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.6 → 10.45.0.6 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1069.222
+      },
+      {
+        "epoch": 1797055800.007831,
+        "source": "core.pcap #25",
+        "text": "GTP-U 0x00000513 · Echo Request · id 435 / seq 1",
+        "ms": 1094.91
+      },
+      {
+        "epoch": 1797055800.008271,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 435 / seq 1",
+        "ms": 1095.35
+      },
+      {
+        "epoch": 1797055800.008523,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 435 / seq 1",
+        "ms": 1095.602
+      },
+      {
+        "epoch": 1797055800.24995,
+        "source": "core.pcap #26",
+        "text": "GTP-U 0x00000513 · Echo Request · id 435 / seq 2",
+        "ms": 1337.029
+      },
+      {
+        "epoch": 1797055800.250269,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 435 / seq 2",
+        "ms": 1337.348
+      },
+      {
+        "epoch": 1797055800.250408,
+        "source": "dn.pcap #2",
+        "text": "Echo Request · id 435 / seq 2",
+        "ms": 1337.487
+      },
+      {
+        "epoch": 1797055800.493899,
+        "source": "core.pcap #27",
+        "text": "GTP-U 0x00000513 · Echo Request · id 435 / seq 3",
+        "ms": 1580.978
+      },
+      {
+        "epoch": 1797055800.494286,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 435 / seq 3",
+        "ms": 1581.365
+      },
+      {
+        "epoch": 1797055800.494392,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 435 / seq 3",
+        "ms": 1581.471
+      },
+      {
+        "epoch": 1797055800.73738,
+        "source": "core.pcap #28",
+        "text": "GTP-U 0x00000513 · Echo Request · id 435 / seq 4",
+        "ms": 1824.459
+      },
+      {
+        "epoch": 1797055800.737692,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 435 / seq 4",
+        "ms": 1824.771
+      },
+      {
+        "epoch": 1797055800.737805,
+        "source": "dn.pcap #4",
+        "text": "Echo Request · id 435 / seq 4",
+        "ms": 1824.884
+      }
+    ]
+  },
+  "r022": {
+    "verdict": "dnn_mismatch",
+    "stage": "PDU 会话建立",
+    "reason": "注册完成。请求 lab，签约为 internet，AMF 返回 5GMM 91。",
+    "counts": {},
+    "next": "核对 nr-ue sessions[].apn 与该 SUPI 在 SST 1 下的签约 DNN，统一为 internet 后重新注册。",
+    "timeline": [
+      {
+        "epoch": 1797055803.668199,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 7",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055803.730061,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 7",
+        "ms": 61.862
+      },
+      {
+        "epoch": 1797055803.853881,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 7",
+        "ms": 185.682
+      },
+      {
+        "epoch": 1797055804.047312,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 7",
+        "ms": 379.113
+      },
+      {
+        "epoch": 1797055804.259455,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 7",
+        "ms": 591.256
+      },
+      {
+        "epoch": 1797055804.259455,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · lab ",
+        "ms": 591.256
+      },
+      {
+        "epoch": 1797055804.259455,
+        "source": "state.json",
+        "text": "签约 SST 1 · internet",
+        "ms": 591.256
+      },
+      {
+        "epoch": 1797055804.26,
+        "source": "amf.log:19",
+        "text": "12/12 06:10:04.260: [gmm] INFO: [imsi-999704124576767] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 591.801
+      },
+      {
+        "epoch": 1797055804.263,
+        "source": "amf.log:24",
+        "text": "12/12 06:10:04.263: [gmm] WARNING: [imsi-999704124576767] Ue requested DNN \"lab\" Not Supported OR Not Subscribed in the Slice (../src/amf/gmm-handler.c:1417)",
+        "ms": 594.801
+      },
+      {
+        "epoch": 1797055804.263898,
+        "source": "core.pcap #13",
+        "text": "5GMM Status · cause 91 · RAN UE 7",
+        "ms": 595.699
+      },
+      {
+        "epoch": 1797055804.266,
+        "source": "ue.log:32",
+        "text": "[2026-12-12 06:10:04.266] [nas] [error] MM status received with cause [DNN_NOT_SUPPORTED_OR_NOT_SUBSCRIBED]",
+        "ms": 597.801
+      }
+    ]
+  },
+  "r023": {
+    "verdict": "dnn_mismatch",
+    "stage": "PDU 会话建立",
+    "reason": "注册完成。请求 corp，签约为 internet，AMF 返回 5GMM 91。",
+    "counts": {},
+    "next": "核对 nr-ue sessions[].apn 与该 SUPI 在 SST 1 下的签约 DNN，统一为 internet 后重新注册。",
+    "timeline": [
+      {
+        "epoch": 1797055806.57259,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 8",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055806.618445,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 8",
+        "ms": 45.855
+      },
+      {
+        "epoch": 1797055806.665019,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 8",
+        "ms": 92.429
+      },
+      {
+        "epoch": 1797055806.798724,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 8",
+        "ms": 226.134
+      },
+      {
+        "epoch": 1797055807.007413,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 8",
+        "ms": 434.823
+      },
+      {
+        "epoch": 1797055807.007413,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · corp ",
+        "ms": 434.823
+      },
+      {
+        "epoch": 1797055807.007413,
+        "source": "state.json",
+        "text": "签约 SST 1 · internet",
+        "ms": 434.823
+      },
+      {
+        "epoch": 1797055807.008,
+        "source": "amf.log:19",
+        "text": "12/12 06:10:07.008: [gmm] INFO: [imsi-999705829947735] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 435.41
+      },
+      {
+        "epoch": 1797055807.011,
+        "source": "amf.log:24",
+        "text": "12/12 06:10:07.011: [gmm] WARNING: [imsi-999705829947735] Ue requested DNN \"corp\" Not Supported OR Not Subscribed in the Slice (../src/amf/gmm-handler.c:1417)",
+        "ms": 438.41
+      },
+      {
+        "epoch": 1797055807.012027,
+        "source": "core.pcap #13",
+        "text": "5GMM Status · cause 91 · RAN UE 8",
+        "ms": 439.437
+      },
+      {
+        "epoch": 1797055807.014,
+        "source": "ue.log:32",
+        "text": "[2026-12-12 06:10:07.014] [nas] [error] MM status received with cause [DNN_NOT_SUPPORTED_OR_NOT_SUBSCRIBED]",
+        "ms": 441.41
+      }
+    ]
+  },
+  "r024": {
+    "verdict": "healthy",
+    "stage": "通流完成",
+    "reason": "3/3 组 ICMP 请求与回复在三个观测点完整匹配。",
+    "counts": {
+      "core": [
+        3,
+        3
+      ],
+      "tun": [
+        3,
+        3
+      ],
+      "dn": [
+        3,
+        3
+      ]
+    },
+    "next": "已验证 ICMP 双向通流。若业务仍失败，单独复测 DNS、目标端口及 MTU。",
+    "timeline": [
+      {
+        "epoch": 1797055809.228435,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 9",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055809.26821,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 9",
+        "ms": 39.775
+      },
+      {
+        "epoch": 1797055809.317361,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 9",
+        "ms": 88.926
+      },
+      {
+        "epoch": 1797055809.450134,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 9",
+        "ms": 221.699
+      },
+      {
+        "epoch": 1797055809.655,
+        "source": "amf.log:19",
+        "text": "12/12 06:10:09.655: [gmm] INFO: [imsi-999708716985826] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 426.565
+      },
+      {
+        "epoch": 1797055809.65536,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 9",
+        "ms": 426.925
+      },
+      {
+        "epoch": 1797055809.65536,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 426.925
+      },
+      {
+        "epoch": 1797055809.72721,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 498.775
+      },
+      {
+        "epoch": 1797055809.729078,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 500.643
+      },
+      {
+        "epoch": 1797055809.737328,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.7",
+        "ms": 508.893
+      },
+      {
+        "epoch": 1797055809.758537,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 530.102
+      },
+      {
+        "epoch": 1797055809.759889,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 531.454
+      },
+      {
+        "epoch": 1797055809.762,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:10:09.762] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.7] is up.",
+        "ms": 533.565
+      },
+      {
+        "epoch": 1797055810.288418,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.7 → 10.45.0.7 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1059.983
+      },
+      {
+        "epoch": 1797055810.318091,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x00000f8e · Echo Request · id 490 / seq 1",
+        "ms": 1089.656
+      },
+      {
+        "epoch": 1797055810.318785,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 490 / seq 1",
+        "ms": 1090.35
+      },
+      {
+        "epoch": 1797055810.318974,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 490 / seq 1",
+        "ms": 1090.539
+      },
+      {
+        "epoch": 1797055810.319643,
+        "source": "dn.pcap #2",
+        "text": "Echo Reply · id 490 / seq 1",
+        "ms": 1091.208
+      },
+      {
+        "epoch": 1797055810.319883,
+        "source": "tun.pcap #2",
+        "text": "Echo Reply · id 490 / seq 1",
+        "ms": 1091.448
+      },
+      {
+        "epoch": 1797055810.321843,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x00000006 · Echo Reply · id 490 / seq 1",
+        "ms": 1093.408
+      },
+      {
+        "epoch": 1797055810.558488,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x00000f8e · Echo Request · id 490 / seq 2",
+        "ms": 1330.053
+      },
+      {
+        "epoch": 1797055810.558869,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 490 / seq 2",
+        "ms": 1330.434
+      },
+      {
+        "epoch": 1797055810.559177,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 490 / seq 2",
+        "ms": 1330.742
+      },
+      {
+        "epoch": 1797055810.559818,
+        "source": "dn.pcap #4",
+        "text": "Echo Reply · id 490 / seq 2",
+        "ms": 1331.383
+      },
+      {
+        "epoch": 1797055810.559877,
+        "source": "tun.pcap #4",
+        "text": "Echo Reply · id 490 / seq 2",
+        "ms": 1331.442
+      },
+      {
+        "epoch": 1797055810.56063,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x00000006 · Echo Reply · id 490 / seq 2",
+        "ms": 1332.195
+      },
+      {
+        "epoch": 1797055810.799429,
+        "source": "core.pcap #29",
+        "text": "GTP-U 0x00000f8e · Echo Request · id 490 / seq 3",
+        "ms": 1570.994
+      },
+      {
+        "epoch": 1797055810.799729,
+        "source": "tun.pcap #5",
+        "text": "Echo Request · id 490 / seq 3",
+        "ms": 1571.294
+      },
+      {
+        "epoch": 1797055810.799862,
+        "source": "dn.pcap #5",
+        "text": "Echo Request · id 490 / seq 3",
+        "ms": 1571.427
+      },
+      {
+        "epoch": 1797055810.800098,
+        "source": "dn.pcap #6",
+        "text": "Echo Reply · id 490 / seq 3",
+        "ms": 1571.663
+      },
+      {
+        "epoch": 1797055810.800151,
+        "source": "tun.pcap #6",
+        "text": "Echo Reply · id 490 / seq 3",
+        "ms": 1571.716
+      },
+      {
+        "epoch": 1797055810.800911,
+        "source": "core.pcap #30",
+        "text": "GTP-U 0x00000006 · Echo Reply · id 490 / seq 3",
+        "ms": 1572.476
+      }
+    ]
+  },
+  "r025": {
+    "verdict": "forwarding_off",
+    "stage": "用户面上行转发",
+    "reason": "N3 和 ogstun 收到请求，DN 未见请求，UPF 主机 IPv4 转发关闭。",
+    "counts": {
+      "core": [
+        4,
+        0
+      ],
+      "tun": [
+        4,
+        0
+      ],
+      "dn": [
+        0,
+        0
+      ]
+    },
+    "next": "在 UPF 命名空间读 sysctl net.ipv4.ip_forward，恢复为 1 后复抓 ogstun 与 DN，核查 FORWARD 链。",
+    "timeline": [
+      {
+        "epoch": 1797055812.701328,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 10",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055812.740992,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 10",
+        "ms": 39.664
+      },
+      {
+        "epoch": 1797055812.78993,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 10",
+        "ms": 88.602
+      },
+      {
+        "epoch": 1797055812.918551,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 10",
+        "ms": 217.223
+      },
+      {
+        "epoch": 1797055813.127439,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 10",
+        "ms": 426.111
+      },
+      {
+        "epoch": 1797055813.127439,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 426.111
+      },
+      {
+        "epoch": 1797055813.128,
+        "source": "amf.log:19",
+        "text": "12/12 06:10:13.128: [gmm] INFO: [imsi-999703083542036] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 426.672
+      },
+      {
+        "epoch": 1797055813.199757,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 498.429
+      },
+      {
+        "epoch": 1797055813.201878,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 500.55
+      },
+      {
+        "epoch": 1797055813.21085,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.8",
+        "ms": 509.522
+      },
+      {
+        "epoch": 1797055813.235022,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 533.694
+      },
+      {
+        "epoch": 1797055813.236436,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 535.108
+      },
+      {
+        "epoch": 1797055813.238,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:10:13.238] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.8] is up.",
+        "ms": 536.672
+      },
+      {
+        "epoch": 1797055813.7493243,
+        "source": "state.json",
+        "text": "ip_forward=0 · DN route get 10.45.0.8 → 10.45.0.8 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1047.996
+      },
+      {
+        "epoch": 1797055813.778415,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x000006f1 · Echo Request · id 511 / seq 1",
+        "ms": 1077.087
+      },
+      {
+        "epoch": 1797055813.779583,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 511 / seq 1",
+        "ms": 1078.255
+      },
+      {
+        "epoch": 1797055814.021807,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x000006f1 · Echo Request · id 511 / seq 2",
+        "ms": 1320.479
+      },
+      {
+        "epoch": 1797055814.02216,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 511 / seq 2",
+        "ms": 1320.832
+      },
+      {
+        "epoch": 1797055814.268864,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x000006f1 · Echo Request · id 511 / seq 3",
+        "ms": 1567.536
+      },
+      {
+        "epoch": 1797055814.272912,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 511 / seq 3",
+        "ms": 1571.584
+      },
+      {
+        "epoch": 1797055814.511506,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x000006f1 · Echo Request · id 511 / seq 4",
+        "ms": 1810.178
+      },
+      {
+        "epoch": 1797055814.512039,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 511 / seq 4",
+        "ms": 1810.711
+      }
+    ]
+  },
+  "r026": {
+    "verdict": "healthy",
+    "stage": "通流完成",
+    "reason": "3/3 组 ICMP 请求与回复在三个观测点完整匹配。",
+    "counts": {
+      "core": [
+        3,
+        3
+      ],
+      "tun": [
+        3,
+        3
+      ],
+      "dn": [
+        3,
+        3
+      ]
+    },
+    "next": "已验证 ICMP 双向通流。若业务仍失败，单独复测 DNS、目标端口及 MTU。",
+    "timeline": [
+      {
+        "epoch": 1797055817.320053,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 11",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055817.362904,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 11",
+        "ms": 42.851
+      },
+      {
+        "epoch": 1797055817.418453,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 11",
+        "ms": 98.4
+      },
+      {
+        "epoch": 1797055817.559518,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 11",
+        "ms": 239.465
+      },
+      {
+        "epoch": 1797055817.767508,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 11",
+        "ms": 447.455
+      },
+      {
+        "epoch": 1797055817.767508,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 447.455
+      },
+      {
+        "epoch": 1797055817.768,
+        "source": "amf.log:19",
+        "text": "12/12 06:10:17.768: [gmm] INFO: [imsi-999701538921859] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 447.947
+      },
+      {
+        "epoch": 1797055817.835452,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 515.399
+      },
+      {
+        "epoch": 1797055817.837549,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 517.496
+      },
+      {
+        "epoch": 1797055817.846369,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.9",
+        "ms": 526.316
+      },
+      {
+        "epoch": 1797055817.867217,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 547.164
+      },
+      {
+        "epoch": 1797055817.86847,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 548.417
+      },
+      {
+        "epoch": 1797055817.873,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:10:17.873] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.9] is up.",
+        "ms": 552.947
+      },
+      {
+        "epoch": 1797055818.381404,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.9 → 10.45.0.9 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1061.351
+      },
+      {
+        "epoch": 1797055818.412226,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x00000657 · Echo Request · id 532 / seq 1",
+        "ms": 1092.173
+      },
+      {
+        "epoch": 1797055818.412759,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 532 / seq 1",
+        "ms": 1092.706
+      },
+      {
+        "epoch": 1797055818.413003,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 532 / seq 1",
+        "ms": 1092.95
+      },
+      {
+        "epoch": 1797055818.413256,
+        "source": "dn.pcap #2",
+        "text": "Echo Reply · id 532 / seq 1",
+        "ms": 1093.203
+      },
+      {
+        "epoch": 1797055818.413304,
+        "source": "tun.pcap #2",
+        "text": "Echo Reply · id 532 / seq 1",
+        "ms": 1093.251
+      },
+      {
+        "epoch": 1797055818.413726,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x00000008 · Echo Reply · id 532 / seq 1",
+        "ms": 1093.673
+      },
+      {
+        "epoch": 1797055818.652514,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x00000657 · Echo Request · id 532 / seq 2",
+        "ms": 1332.461
+      },
+      {
+        "epoch": 1797055818.652895,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 532 / seq 2",
+        "ms": 1332.842
+      },
+      {
+        "epoch": 1797055818.653007,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 532 / seq 2",
+        "ms": 1332.954
+      },
+      {
+        "epoch": 1797055818.653138,
+        "source": "dn.pcap #4",
+        "text": "Echo Reply · id 532 / seq 2",
+        "ms": 1333.085
+      },
+      {
+        "epoch": 1797055818.653175,
+        "source": "tun.pcap #4",
+        "text": "Echo Reply · id 532 / seq 2",
+        "ms": 1333.122
+      },
+      {
+        "epoch": 1797055818.653527,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x00000008 · Echo Reply · id 532 / seq 2",
+        "ms": 1333.474
+      },
+      {
+        "epoch": 1797055818.893592,
+        "source": "core.pcap #25",
+        "text": "GTP-U 0x00000657 · Echo Request · id 532 / seq 3",
+        "ms": 1573.539
+      },
+      {
+        "epoch": 1797055818.893957,
+        "source": "tun.pcap #5",
+        "text": "Echo Request · id 532 / seq 3",
+        "ms": 1573.904
+      },
+      {
+        "epoch": 1797055818.894136,
+        "source": "dn.pcap #5",
+        "text": "Echo Request · id 532 / seq 3",
+        "ms": 1574.083
+      },
+      {
+        "epoch": 1797055818.894329,
+        "source": "dn.pcap #6",
+        "text": "Echo Reply · id 532 / seq 3",
+        "ms": 1574.276
+      },
+      {
+        "epoch": 1797055818.894366,
+        "source": "tun.pcap #6",
+        "text": "Echo Reply · id 532 / seq 3",
+        "ms": 1574.313
+      },
+      {
+        "epoch": 1797055818.894569,
+        "source": "core.pcap #26",
+        "text": "GTP-U 0x00000008 · Echo Reply · id 532 / seq 3",
+        "ms": 1574.516
+      }
+    ]
+  },
+  "r027": {
+    "verdict": "healthy",
+    "stage": "通流完成",
+    "reason": "5/5 组 ICMP 请求与回复在三个观测点完整匹配。",
+    "counts": {
+      "core": [
+        5,
+        5
+      ],
+      "tun": [
+        5,
+        5
+      ],
+      "dn": [
+        5,
+        5
+      ]
+    },
+    "next": "已验证 ICMP 双向通流。若业务仍失败，单独复测 DNS、目标端口及 MTU。",
+    "timeline": [
+      {
+        "epoch": 1797055820.717969,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 12",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055820.760213,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 12",
+        "ms": 42.244
+      },
+      {
+        "epoch": 1797055820.815641,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 12",
+        "ms": 97.672
+      },
+      {
+        "epoch": 1797055820.943806,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 12",
+        "ms": 225.837
+      },
+      {
+        "epoch": 1797055821.147465,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 12",
+        "ms": 429.496
+      },
+      {
+        "epoch": 1797055821.147465,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 429.496
+      },
+      {
+        "epoch": 1797055821.148,
+        "source": "amf.log:19",
+        "text": "12/12 06:10:21.148: [gmm] INFO: [imsi-999705342461517] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 430.031
+      },
+      {
+        "epoch": 1797055821.221229,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 503.26
+      },
+      {
+        "epoch": 1797055821.223589,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 505.62
+      },
+      {
+        "epoch": 1797055821.23108,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.10",
+        "ms": 513.111
+      },
+      {
+        "epoch": 1797055821.253998,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 536.029
+      },
+      {
+        "epoch": 1797055821.256347,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 538.378
+      },
+      {
+        "epoch": 1797055821.258,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:10:21.258] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.10] is up.",
+        "ms": 540.031
+      },
+      {
+        "epoch": 1797055821.778046,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.10 → 10.45.0.10 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1060.077
+      },
+      {
+        "epoch": 1797055821.806058,
+        "source": "core.pcap #25",
+        "text": "GTP-U 0x000006aa · Echo Request · id 553 / seq 1",
+        "ms": 1088.089
+      },
+      {
+        "epoch": 1797055821.806442,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 553 / seq 1",
+        "ms": 1088.473
+      },
+      {
+        "epoch": 1797055821.806661,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 553 / seq 1",
+        "ms": 1088.692
+      },
+      {
+        "epoch": 1797055821.806863,
+        "source": "dn.pcap #2",
+        "text": "Echo Reply · id 553 / seq 1",
+        "ms": 1088.894
+      },
+      {
+        "epoch": 1797055821.806902,
+        "source": "tun.pcap #2",
+        "text": "Echo Reply · id 553 / seq 1",
+        "ms": 1088.933
+      },
+      {
+        "epoch": 1797055821.807602,
+        "source": "core.pcap #26",
+        "text": "GTP-U 0x00000009 · Echo Reply · id 553 / seq 1",
+        "ms": 1089.633
+      },
+      {
+        "epoch": 1797055822.046545,
+        "source": "core.pcap #27",
+        "text": "GTP-U 0x000006aa · Echo Request · id 553 / seq 2",
+        "ms": 1328.576
+      },
+      {
+        "epoch": 1797055822.04689,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 553 / seq 2",
+        "ms": 1328.921
+      },
+      {
+        "epoch": 1797055822.04714,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 553 / seq 2",
+        "ms": 1329.171
+      },
+      {
+        "epoch": 1797055822.047276,
+        "source": "dn.pcap #4",
+        "text": "Echo Reply · id 553 / seq 2",
+        "ms": 1329.307
+      },
+      {
+        "epoch": 1797055822.047313,
+        "source": "tun.pcap #4",
+        "text": "Echo Reply · id 553 / seq 2",
+        "ms": 1329.344
+      },
+      {
+        "epoch": 1797055822.047586,
+        "source": "core.pcap #28",
+        "text": "GTP-U 0x00000009 · Echo Reply · id 553 / seq 2",
+        "ms": 1329.617
+      },
+      {
+        "epoch": 1797055822.288084,
+        "source": "core.pcap #29",
+        "text": "GTP-U 0x000006aa · Echo Request · id 553 / seq 3",
+        "ms": 1570.115
+      },
+      {
+        "epoch": 1797055822.288465,
+        "source": "tun.pcap #5",
+        "text": "Echo Request · id 553 / seq 3",
+        "ms": 1570.496
+      },
+      {
+        "epoch": 1797055822.288575,
+        "source": "dn.pcap #5",
+        "text": "Echo Request · id 553 / seq 3",
+        "ms": 1570.606
+      },
+      {
+        "epoch": 1797055822.288733,
+        "source": "dn.pcap #6",
+        "text": "Echo Reply · id 553 / seq 3",
+        "ms": 1570.764
+      },
+      {
+        "epoch": 1797055822.288771,
+        "source": "tun.pcap #6",
+        "text": "Echo Reply · id 553 / seq 3",
+        "ms": 1570.802
+      },
+      {
+        "epoch": 1797055822.28898,
+        "source": "core.pcap #30",
+        "text": "GTP-U 0x00000009 · Echo Reply · id 553 / seq 3",
+        "ms": 1571.011
+      },
+      {
+        "epoch": 1797055822.529814,
+        "source": "core.pcap #31",
+        "text": "GTP-U 0x000006aa · Echo Request · id 553 / seq 4",
+        "ms": 1811.845
+      },
+      {
+        "epoch": 1797055822.530511,
+        "source": "tun.pcap #7",
+        "text": "Echo Request · id 553 / seq 4",
+        "ms": 1812.542
+      },
+      {
+        "epoch": 1797055822.530617,
+        "source": "dn.pcap #7",
+        "text": "Echo Request · id 553 / seq 4",
+        "ms": 1812.648
+      },
+      {
+        "epoch": 1797055822.530969,
+        "source": "dn.pcap #8",
+        "text": "Echo Reply · id 553 / seq 4",
+        "ms": 1813.0
+      },
+      {
+        "epoch": 1797055822.531154,
+        "source": "tun.pcap #8",
+        "text": "Echo Reply · id 553 / seq 4",
+        "ms": 1813.185
+      },
+      {
+        "epoch": 1797055822.532261,
+        "source": "core.pcap #32",
+        "text": "GTP-U 0x00000009 · Echo Reply · id 553 / seq 4",
+        "ms": 1814.292
+      },
+      {
+        "epoch": 1797055822.77647,
+        "source": "core.pcap #33",
+        "text": "GTP-U 0x000006aa · Echo Request · id 553 / seq 5",
+        "ms": 2058.501
+      },
+      {
+        "epoch": 1797055822.776807,
+        "source": "tun.pcap #9",
+        "text": "Echo Request · id 553 / seq 5",
+        "ms": 2058.838
+      },
+      {
+        "epoch": 1797055822.77691,
+        "source": "dn.pcap #9",
+        "text": "Echo Request · id 553 / seq 5",
+        "ms": 2058.941
+      },
+      {
+        "epoch": 1797055822.777028,
+        "source": "dn.pcap #10",
+        "text": "Echo Reply · id 553 / seq 5",
+        "ms": 2059.059
+      },
+      {
+        "epoch": 1797055822.777063,
+        "source": "tun.pcap #10",
+        "text": "Echo Reply · id 553 / seq 5",
+        "ms": 2059.094
+      },
+      {
+        "epoch": 1797055822.777398,
+        "source": "core.pcap #34",
+        "text": "GTP-U 0x00000009 · Echo Reply · id 553 / seq 5",
+        "ms": 2059.429
+      }
+    ]
+  },
+  "r028": {
+    "verdict": "forwarding_off",
+    "stage": "用户面上行转发",
+    "reason": "N3 和 ogstun 收到请求，DN 未见请求，UPF 主机 IPv4 转发关闭。",
+    "counts": {
+      "core": [
+        5,
+        0
+      ],
+      "tun": [
+        5,
+        0
+      ],
+      "dn": [
+        0,
+        0
+      ]
+    },
+    "next": "在 UPF 命名空间读 sysctl net.ipv4.ip_forward，恢复为 1 后复抓 ogstun 与 DN，核查 FORWARD 链。",
+    "timeline": [
+      {
+        "epoch": 1797055824.639308,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 13",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055824.687455,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 13",
+        "ms": 48.147
+      },
+      {
+        "epoch": 1797055824.74062,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 13",
+        "ms": 101.312
+      },
+      {
+        "epoch": 1797055824.876518,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 13",
+        "ms": 237.21
+      },
+      {
+        "epoch": 1797055825.083442,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 13",
+        "ms": 444.134
+      },
+      {
+        "epoch": 1797055825.083442,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 444.134
+      },
+      {
+        "epoch": 1797055825.084,
+        "source": "amf.log:19",
+        "text": "12/12 06:10:25.084: [gmm] INFO: [imsi-999701038766976] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 444.692
+      },
+      {
+        "epoch": 1797055825.157166,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 517.858
+      },
+      {
+        "epoch": 1797055825.159545,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 520.237
+      },
+      {
+        "epoch": 1797055825.167588,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.11",
+        "ms": 528.28
+      },
+      {
+        "epoch": 1797055825.19001,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 550.702
+      },
+      {
+        "epoch": 1797055825.191023,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 551.715
+      },
+      {
+        "epoch": 1797055825.194,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:10:25.194] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.11] is up.",
+        "ms": 554.692
+      },
+      {
+        "epoch": 1797055825.7585022,
+        "source": "state.json",
+        "text": "ip_forward=0 · DN route get 10.45.0.11 → 10.45.0.11 via 198.51.100.1 dev eth0 src 198.51.100.2 uid 0 ",
+        "ms": 1119.194
+      },
+      {
+        "epoch": 1797055825.785765,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x00000c0f · Echo Request · id 574 / seq 1",
+        "ms": 1146.457
+      },
+      {
+        "epoch": 1797055825.786234,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 574 / seq 1",
+        "ms": 1146.926
+      },
+      {
+        "epoch": 1797055826.025841,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x00000c0f · Echo Request · id 574 / seq 2",
+        "ms": 1386.533
+      },
+      {
+        "epoch": 1797055826.026333,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 574 / seq 2",
+        "ms": 1387.025
+      },
+      {
+        "epoch": 1797055826.269737,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x00000c0f · Echo Request · id 574 / seq 3",
+        "ms": 1630.429
+      },
+      {
+        "epoch": 1797055826.270281,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 574 / seq 3",
+        "ms": 1630.973
+      },
+      {
+        "epoch": 1797055826.53135,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x00000c0f · Echo Request · id 574 / seq 4",
+        "ms": 1892.042
+      },
+      {
+        "epoch": 1797055826.532042,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 574 / seq 4",
+        "ms": 1892.734
+      },
+      {
+        "epoch": 1797055826.767251,
+        "source": "core.pcap #25",
+        "text": "GTP-U 0x00000c0f · Echo Request · id 574 / seq 5",
+        "ms": 2127.943
+      },
+      {
+        "epoch": 1797055826.768276,
+        "source": "tun.pcap #5",
+        "text": "Echo Request · id 574 / seq 5",
+        "ms": 2128.968
+      }
+    ]
+  },
+  "r029": {
+    "verdict": "return_missing",
+    "stage": "用户面回程",
+    "reason": "请求全部抵达 DN，DN 到 UE 的路由查询返回不可达。",
+    "counts": {
+      "core": [
+        3,
+        0
+      ],
+      "tun": [
+        3,
+        0
+      ],
+      "dn": [
+        3,
+        0
+      ]
+    },
+    "next": "在 DN 执行 ip -n dn route get 10.45.0.12。本拓扑应经 198.51.100.1 返回 10.45.0.0/16，补路由后核对回复。",
+    "timeline": [
+      {
+        "epoch": 1797055829.59842,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 14",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055829.642872,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 14",
+        "ms": 44.452
+      },
+      {
+        "epoch": 1797055829.693285,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 14",
+        "ms": 94.865
+      },
+      {
+        "epoch": 1797055829.848866,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 14",
+        "ms": 250.446
+      },
+      {
+        "epoch": 1797055830.05542,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 14",
+        "ms": 457.0
+      },
+      {
+        "epoch": 1797055830.05542,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 457.0
+      },
+      {
+        "epoch": 1797055830.056,
+        "source": "amf.log:19",
+        "text": "12/12 06:10:30.056: [gmm] INFO: [imsi-999702138865118] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 457.58
+      },
+      {
+        "epoch": 1797055830.125391,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 526.971
+      },
+      {
+        "epoch": 1797055830.127347,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 528.927
+      },
+      {
+        "epoch": 1797055830.137358,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.12",
+        "ms": 538.938
+      },
+      {
+        "epoch": 1797055830.158838,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 560.418
+      },
+      {
+        "epoch": 1797055830.159787,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 561.367
+      },
+      {
+        "epoch": 1797055830.166,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:10:30.166] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.12] is up.",
+        "ms": 567.58
+      },
+      {
+        "epoch": 1797055830.6987393,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.12 → RTNETLINK answers: Network is unreachable",
+        "ms": 1100.319
+      },
+      {
+        "epoch": 1797055830.726279,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x00000901 · Echo Request · id 596 / seq 1",
+        "ms": 1127.859
+      },
+      {
+        "epoch": 1797055830.726795,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 596 / seq 1",
+        "ms": 1128.375
+      },
+      {
+        "epoch": 1797055830.727225,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 596 / seq 1",
+        "ms": 1128.805
+      },
+      {
+        "epoch": 1797055830.969217,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x00000901 · Echo Request · id 596 / seq 2",
+        "ms": 1370.797
+      },
+      {
+        "epoch": 1797055830.969602,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 596 / seq 2",
+        "ms": 1371.182
+      },
+      {
+        "epoch": 1797055830.969815,
+        "source": "dn.pcap #2",
+        "text": "Echo Request · id 596 / seq 2",
+        "ms": 1371.395
+      },
+      {
+        "epoch": 1797055831.213582,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x00000901 · Echo Request · id 596 / seq 3",
+        "ms": 1615.162
+      },
+      {
+        "epoch": 1797055831.214237,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 596 / seq 3",
+        "ms": 1615.817
+      },
+      {
+        "epoch": 1797055831.214376,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 596 / seq 3",
+        "ms": 1615.956
+      }
+    ]
+  },
+  "r030": {
+    "verdict": "return_missing",
+    "stage": "用户面回程",
+    "reason": "请求全部抵达 DN，DN 到 UE 的路由查询返回不可达。",
+    "counts": {
+      "core": [
+        4,
+        0
+      ],
+      "tun": [
+        4,
+        0
+      ],
+      "dn": [
+        4,
+        0
+      ]
+    },
+    "next": "在 DN 执行 ip -n dn route get 10.45.0.13。本拓扑应经 198.51.100.1 返回 10.45.0.0/16，补路由后核对回复。",
+    "timeline": [
+      {
+        "epoch": 1797055834.070709,
+        "source": "core.pcap #1",
+        "text": "Registration Request · RAN UE 15",
+        "ms": 0.0
+      },
+      {
+        "epoch": 1797055834.112796,
+        "source": "core.pcap #3",
+        "text": "Authentication Failure · cause 21 · RAN UE 15",
+        "ms": 42.087
+      },
+      {
+        "epoch": 1797055834.162745,
+        "source": "core.pcap #5",
+        "text": "Authentication Response · RAN UE 15",
+        "ms": 92.036
+      },
+      {
+        "epoch": 1797055834.297633,
+        "source": "core.pcap #8",
+        "text": "Registration Accept · RAN UE 15",
+        "ms": 226.924
+      },
+      {
+        "epoch": 1797055834.503389,
+        "source": "core.pcap #11",
+        "text": "Registration Complete · RAN UE 15",
+        "ms": 432.68
+      },
+      {
+        "epoch": 1797055834.503389,
+        "source": "core.pcap #11",
+        "text": "PDU Session Establishment Request · PSI 1 · internet ",
+        "ms": 432.68
+      },
+      {
+        "epoch": 1797055834.505,
+        "source": "amf.log:19",
+        "text": "12/12 06:10:34.505: [gmm] INFO: [imsi-999707981388864] Registration complete (../src/amf/gmm-sm.c:3165)",
+        "ms": 434.291
+      },
+      {
+        "epoch": 1797055834.583877,
+        "source": "core.pcap #13",
+        "text": "PFCP Session Establishment Request",
+        "ms": 513.168
+      },
+      {
+        "epoch": 1797055834.586163,
+        "source": "core.pcap #14",
+        "text": "PFCP Session Establishment Response · cause 1",
+        "ms": 515.454
+      },
+      {
+        "epoch": 1797055834.59493,
+        "source": "core.pcap #15",
+        "text": "PDU Session Establishment Accept · PSI 1 · internet 10.45.0.13",
+        "ms": 524.221
+      },
+      {
+        "epoch": 1797055834.61683,
+        "source": "core.pcap #18",
+        "text": "PFCP Session Modification Request",
+        "ms": 546.121
+      },
+      {
+        "epoch": 1797055834.618029,
+        "source": "core.pcap #19",
+        "text": "PFCP Session Modification Response · cause 1",
+        "ms": 547.32
+      },
+      {
+        "epoch": 1797055834.62,
+        "source": "ue.log:34",
+        "text": "[2026-12-12 06:10:34.620] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.13] is up.",
+        "ms": 549.291
+      },
+      {
+        "epoch": 1797055835.1454656,
+        "source": "state.json",
+        "text": "ip_forward=1 · DN route get 10.45.0.13 → RTNETLINK answers: Network is unreachable",
+        "ms": 1074.757
+      },
+      {
+        "epoch": 1797055835.176012,
+        "source": "core.pcap #21",
+        "text": "GTP-U 0x0000076c · Echo Request · id 618 / seq 1",
+        "ms": 1105.303
+      },
+      {
+        "epoch": 1797055835.17664,
+        "source": "tun.pcap #1",
+        "text": "Echo Request · id 618 / seq 1",
+        "ms": 1105.931
+      },
+      {
+        "epoch": 1797055835.177048,
+        "source": "dn.pcap #1",
+        "text": "Echo Request · id 618 / seq 1",
+        "ms": 1106.339
+      },
+      {
+        "epoch": 1797055835.41756,
+        "source": "core.pcap #22",
+        "text": "GTP-U 0x0000076c · Echo Request · id 618 / seq 2",
+        "ms": 1346.851
+      },
+      {
+        "epoch": 1797055835.417909,
+        "source": "tun.pcap #2",
+        "text": "Echo Request · id 618 / seq 2",
+        "ms": 1347.2
+      },
+      {
+        "epoch": 1797055835.418015,
+        "source": "dn.pcap #2",
+        "text": "Echo Request · id 618 / seq 2",
+        "ms": 1347.306
+      },
+      {
+        "epoch": 1797055835.661218,
+        "source": "core.pcap #23",
+        "text": "GTP-U 0x0000076c · Echo Request · id 618 / seq 3",
+        "ms": 1590.509
+      },
+      {
+        "epoch": 1797055835.661528,
+        "source": "tun.pcap #3",
+        "text": "Echo Request · id 618 / seq 3",
+        "ms": 1590.819
+      },
+      {
+        "epoch": 1797055835.661619,
+        "source": "dn.pcap #3",
+        "text": "Echo Request · id 618 / seq 3",
+        "ms": 1590.91
+      },
+      {
+        "epoch": 1797055835.905796,
+        "source": "core.pcap #24",
+        "text": "GTP-U 0x0000076c · Echo Request · id 618 / seq 4",
+        "ms": 1835.087
+      },
+      {
+        "epoch": 1797055835.906104,
+        "source": "tun.pcap #4",
+        "text": "Echo Request · id 618 / seq 4",
+        "ms": 1835.395
+      },
+      {
+        "epoch": 1797055835.906248,
+        "source": "dn.pcap #4",
+        "text": "Echo Request · id 618 / seq 4",
+        "ms": 1835.539
+      }
+    ]
+  }
+}

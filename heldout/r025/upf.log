@@ -1,0 +1,2 @@
+12/12 06:10:13.200: [upf] INFO: [Added] Number of UPF-Sessions is now 7 (../src/upf/context.c:212)
+12/12 06:10:13.201: [upf] INFO: UE F-SEID[UP:0xd0 CP:0x3e] APN[internet] PDN-Type[1] IPv4[10.45.0.8] IPv6[] (../src/upf/context.c:498)

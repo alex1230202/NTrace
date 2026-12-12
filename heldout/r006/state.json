@@ -1,0 +1,9 @@
+{
+  "ue_ip": null,
+  "target": "198.51.100.2",
+  "subscribed": [
+    "internet"
+  ],
+  "sst": 1,
+  "imsi": "999701074902925"
+}

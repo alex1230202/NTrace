@@ -1,0 +1,5 @@
+PING 198.51.100.2 (198.51.100.2) from 10.45.0.25 uesimtun0: 136(164) bytes of data.
+
+--- 198.51.100.2 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 489ms
+

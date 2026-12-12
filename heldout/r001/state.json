@@ -1,0 +1,13 @@
+{
+  "ue_ip": "10.45.0.2",
+  "target": "198.51.100.2",
+  "subscribed": [
+    "internet"
+  ],
+  "sst": 1,
+  "imsi": "999707091056024",
+  "ip_forward": 1,
+  "route_rc": 2,
+  "route": "RTNETLINK answers: Network is unreachable",
+  "observed": 1797055664.2663913
+}

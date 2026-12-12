@@ -1,0 +1,4 @@
+12/12 06:07:43.639: [upf] INFO: [Added] Number of UPF-Sessions is now 1 (../src/upf/context.c:212)
+12/12 06:07:43.646: [gtp] INFO: gtp_connect() [127.0.0.4]:2152 (../lib/gtp/path.c:60)
+12/12 06:07:43.646: [upf] INFO: UE F-SEID[UP:0x61 CP:0x5a] APN[internet] PDN-Type[1] IPv4[10.45.0.2] IPv6[] (../src/upf/context.c:498)
+12/12 06:07:43.715: [gtp] INFO: gtp_connect() [127.0.0.1]:2152 (../lib/gtp/path.c:60)

@@ -1,0 +1,7 @@
+UERANSIM v3.2.7
+[2026-12-12 06:05:19.021] [nas] [info] UE switches to state [MM-DEREGISTERED/PLMN-SEARCH]
+[2026-12-12 06:05:21.224] [nas] [error] PLMN selection failure, no cells in coverage
+[2026-12-12 06:05:23.426] [nas] [error] PLMN selection failure, no cells in coverage
+[2026-12-12 06:05:24.021] [rrc] [warning] Acceptable cell selection failed, no cell is in coverage
+[2026-12-12 06:05:24.030] [rrc] [error] Cell selection failure, no suitable or acceptable cell found
+[2026-12-12 06:05:24.527] [nas] [info] UE switches to state [MM-DEREGISTERED/NO-CELL-AVAILABLE]
